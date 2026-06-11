@@ -1,0 +1,7 @@
+.main-loading {
+  visibility: hidden;
+}
+
+.main-ready {
+  visibility: visible;
+}

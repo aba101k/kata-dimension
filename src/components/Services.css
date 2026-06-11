@@ -1,0 +1,102 @@
+#services {
+  padding: 120px 48px;
+}
+
+.svc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 72px;
+  gap: 40px;
+}
+
+.svc-h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 7vw, 100px);
+  line-height: 0.95;
+}
+
+.svc-desc {
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--dim);
+}
+
+.svc-card {
+  background: var(--black);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--slash);
+  transition: width 0.4s ease;
+}
+
+.svc-card:hover::before {
+  width: 100%;
+}
+
+.svc-card:hover {
+  background: var(--mid);
+}
+
+.svc-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  color: var(--dim);
+  line-height: 1;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+
+.svc-card:hover .svc-n {
+  color: var(--slash);
+  opacity: 0.25;
+}
+
+.svc-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.svc-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  #services {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .svc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-grid {
+    grid-template-columns: 1fr;
+  }
+}

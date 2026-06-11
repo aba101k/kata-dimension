@@ -1,0 +1,39 @@
+footer {
+  padding: 40px 48px;
+  border-top: 1px solid var(--dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.f-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.f-logo span {
+  color: var(--slash);
+}
+
+.f-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.f-ig a {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--slash);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  footer {
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+}

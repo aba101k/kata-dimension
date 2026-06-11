@@ -1,0 +1,68 @@
+.cut-wrap {
+  height: 280vh;
+  position: relative;
+}
+
+.cut-tape {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-top: 1px solid var(--dim);
+  border-bottom: 1px solid var(--dim);
+  background: var(--black);
+}
+
+.cut-label {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--slash);
+}
+
+.cut-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 12vw, 160px);
+  color: var(--dim);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  will-change: transform;
+  display: inline-flex;
+  padding-left: 48px;
+}
+
+.cut-word {
+  display: inline-block;
+  will-change: opacity, filter;
+}
+
+.cut-word.y {
+  color: var(--slash);
+  -webkit-text-stroke: 0;
+}
+
+.cut-word .slash {
+  color: var(--dim);
+  opacity: 0.4;
+}
+
+.cut-word.y .slash {
+  color: var(--slash);
+  opacity: 0.35;
+}
+
+@media (max-width: 900px) {
+  .cut-label {
+    left: 24px;
+    top: 32px;
+  }
+
+  .cut-text {
+    padding-left: 24px;
+  }
+}
