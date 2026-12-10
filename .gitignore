@@ -9,3 +9,5 @@ dist
 
 # Raw source material from the studio (processed copies live in public/)
 asset/
+
+.vercel
