@@ -1,80 +1,56 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import AnimatedContent from './reactbits/AnimatedContent';
-import FadeContent from './reactbits/FadeContent';
+import { gsap, prefersReducedMotion } from '../lib/motion';
+import { SERVICES } from '../data/content';
+import ServiceVisual from './ServiceVisual';
 import './Services.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const services = [
-  {
-    n: '01',
-    title: 'Animation Films',
-    desc: 'Short films and series built for impact. Brutalist in tone, precise in execution. Concept to final render.',
-  },
-  {
-    n: '02',
-    title: 'VFX + CGI',
-    desc: 'Visual effects and 3D compositing for film, music videos, and brand content that demands a second look.',
-  },
-  {
-    n: '03',
-    title: 'Motion Graphics',
-    desc: 'Brand intros, logo animations, social reels, pitch decks brought to life. Motion that speaks before words do.',
-  },
-];
-
+/** Scene 04: the heading holds while the disciplines run past sideways. */
 export default function Services() {
-  const gridRef = useRef(null);
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
 
   useEffect(() => {
-    const cards = gridRef.current?.querySelectorAll('.svc-card');
-    if (!cards?.length) return;
-
-    gsap.from(cards, {
-      opacity: 0,
-      y: 50,
-      stagger: 0.15,
-      duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: gridRef.current,
-        start: 'top 80%',
-        once: true,
-      },
+    if (prefersReducedMotion()) return;
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      const track = trackRef.current;
+      const distance = () => track.scrollWidth - track.clientWidth;
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.7,
+          invalidateOnRefresh: true,
+        },
+      });
     });
+    return () => mm.revert();
   }, []);
 
   return (
-    <section id="services">
-      <div className="section-tag">What We Cut</div>
+    <section id="work" className="services" ref={sectionRef} aria-labelledby="work-title">
       <div className="svc-head">
-        <AnimatedContent distance={60} className="svc-h2-wrap">
-          <h2 className="svc-h2">
-            OUR
-            <br />
-            BLADE
-            <br />
-            SET
-          </h2>
-        </AnimatedContent>
-        <FadeContent blur className="svc-desc-wrap">
-          <p className="svc-desc">
-            We build visual worlds that hit hard. From brand identity films to full animated IP — every frame is a
-            deliberate cut.
-          </p>
-        </FadeContent>
+        <h2 id="work-title" className="h2" data-desqueeze="112">
+          What we make
+        </h2>
+        <p className="body">
+          Ten crafts under one roof, so one team can carry a project from the mark to the film to the world it lives in.
+        </p>
       </div>
-      <div className="svc-grid" ref={gridRef}>
-        {services.map(({ n, title, desc }) => (
-          <div className="svc-card" key={n}>
-            <div className="svc-n">{n}</div>
-            <h3>{title}</h3>
-            <p>{desc}</p>
-          </div>
+      <ul className="svc-track" ref={trackRef}>
+        {SERVICES.map((s) => (
+          <li className="svc-card" key={s.id}>
+            <ServiceVisual fx={s.fx} img={s.img} />
+            <h3 className="svc-title">{s.title}</h3>
+            <p className="svc-line">{s.line}</p>
+            <p className="svc-tools meta">{s.tools.join(', ')}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

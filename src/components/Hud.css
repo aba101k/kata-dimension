@@ -1,0 +1,105 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: var(--chalk);
+  font-size: var(--t-xs);
+  font-stretch: 75%;
+  font-weight: 600;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--chalk);
+  border-style: solid;
+  border-width: 0;
+}
+.hud-corner--tl {
+  top: 12px;
+  left: 12px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.hud-corner--tr {
+  top: 12px;
+  right: 12px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.hud-corner--bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+.hud-corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.hud-tc,
+.hud-scene {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: 0.02em;
+}
+.hud-tc {
+  left: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.hud-scene {
+  right: 40px;
+}
+.hud-scene-n {
+  color: var(--graphite);
+}
+.hud-scene-title {
+  animation: hud-cut 0.4s var(--ease-cut);
+}
+
+/* the tally: the only red on the page means "rolling" */
+.hud-rec {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tally);
+  animation: hud-blink 2s steps(1) infinite;
+}
+
+@keyframes hud-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes hud-cut {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hud-corner {
+    width: 12px;
+    height: 12px;
+  }
+  .hud-tc {
+    left: 28px;
+    bottom: 18px;
+  }
+  .hud-scene {
+    right: 28px;
+    bottom: 18px;
+  }
+}

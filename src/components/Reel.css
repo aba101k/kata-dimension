@@ -1,0 +1,65 @@
+.reel {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--slate);
+}
+
+.reel-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.reel-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 2.39:1 bars over 16:9 footage */
+.reel-letterbox {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--slate) 0 var(--bar),
+    transparent var(--bar) calc(100% - var(--bar)),
+    var(--slate) calc(100% - var(--bar))
+  );
+  --bar: max(0px, calc((100% - 100vw / 2.39) / 2));
+}
+
+.reel-cap {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(3.5rem, 9vh, 6rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  mix-blend-mode: difference;
+}
+.reel-title {
+  margin: 0;
+  font-size: var(--t-3xl);
+  font-weight: 820;
+  font-stretch: 125%;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.reel-sound {
+  --h: 2.75rem;
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .reel-cap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .reel-title {
+    font-size: clamp(2.6rem, 15vw, 5rem);
+  }
+}

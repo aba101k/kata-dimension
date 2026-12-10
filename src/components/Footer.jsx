@@ -1,17 +1,66 @@
+import { useEffect, useRef } from 'react';
+import { drawAscii } from '../lib/raster';
+import { LINKS, STUDIO_EMAIL } from '../data/content';
+import { scrollToTarget } from '../lib/motion';
 import './Footer.css';
 
 export default function Footer() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const c = canvasRef.current;
+    let w = 0;
+    const ro = new ResizeObserver(([e]) => {
+      const nw = Math.round(e.contentRect.width);
+      if (nw && nw !== w) {
+        w = nw;
+        document.fonts.ready.then(() => drawAscii(c, '/brand/kata-logo-inverse-sm.png', { cell: 9, contain: true }));
+      }
+    });
+    ro.observe(c);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <footer>
-      <div className="f-logo">
-        KATA<span>/</span>DIMENSION
+    <footer className="footer">
+      <div className="clapper-rule" aria-hidden="true" />
+      <div className="footer-inner">
+        <canvas ref={canvasRef} className="footer-ascii" role="img" aria-label="Kata Dimension logo drawn in ASCII characters" />
+        <div className="footer-cols">
+          <div>
+            <h2 className="footer-h">Studio</h2>
+            <p>
+              <a href={LINKS.email}>{STUDIO_EMAIL}</a>
+            </p>
+            <p>
+              <a href={LINKS.instagram} target="_blank" rel="noreferrer">
+                Instagram @kata.dimension
+              </a>
+            </p>
+            <p className="footer-muted">Kigali, Rwanda</p>
+          </div>
+          <div>
+            <h2 className="footer-h">Part of A1A</h2>
+            <p>
+              <a href={LINKS.a1a} target="_blank" rel="noreferrer">
+                aba1.art
+              </a>
+            </p>
+            <p>
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget('#top');
+                }}
+              >
+                Back to the first frame
+              </a>
+            </p>
+          </div>
+        </div>
       </div>
-      <div className="f-copy">© 2026 A1A — All rights reserved</div>
-      <div className="f-ig">
-        <a href="https://www.instagram.com/kata.dimension/" target="_blank" rel="noreferrer">
-          @kata.dimension
-        </a>
-      </div>
+      <p className="footer-legal">© {new Date().getFullYear()} Kata Dimension. House of Katanites.</p>
     </footer>
   );
 }

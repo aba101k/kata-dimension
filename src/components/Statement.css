@@ -1,0 +1,44 @@
+.statement {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.statement .wrap {
+  width: 100%;
+}
+
+.st-text {
+  margin: 0;
+  font-size: clamp(1.75rem, 0.5rem + 3.2vw, 4.4rem);
+  font-weight: 720;
+  font-stretch: 108%;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.st-line {
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+}
+.st-ghost,
+.st-ink {
+  grid-area: 1 / 1;
+}
+.st-ghost {
+  color: #262626;
+}
+.st-ink {
+  color: var(--chalk);
+}
+
+.st-sign {
+  margin: 2.5rem 0 0;
+  font-size: var(--t-sm);
+}
+
+@media (max-width: 900px) {
+  .st-line {
+    width: auto;
+  }
+}

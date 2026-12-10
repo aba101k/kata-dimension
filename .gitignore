@@ -2,3 +2,10 @@ node_modules
 dist
 .DS_Store
 *.local
+.env
+.env.*
+!.env.example
+.vercel
+
+# Raw source material from the studio (processed copies live in public/)
+asset/

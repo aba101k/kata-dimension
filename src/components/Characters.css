@@ -1,0 +1,138 @@
+.chars {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #101010 0%, var(--slate) 70%);
+}
+
+.chars-head {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: clamp(5.5rem, 13vh, 8rem);
+  max-width: 520px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.chars-head .h2 {
+  --wdth: 112;
+  font-variation-settings: 'wdth' var(--wdth);
+}
+.chars-head .body {
+  margin-top: 1rem;
+}
+
+.chars-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+}
+.chars-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.ch-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  width: min(38vh, 30vw);
+  transform: translate(-50%, -46%) translate3d(calc(var(--side) * 17vw), 0, var(--z));
+}
+.ch-piece--ink {
+  width: min(46vh, 34vw);
+}
+
+.ch-img {
+  --mx: 50%;
+  --my: 50%;
+  --r: 0px;
+  position: relative;
+  cursor: crosshair;
+}
+.ch-img:hover {
+  --r: 88px;
+}
+.ch-img img {
+  width: 100%;
+  height: auto;
+}
+.ch-piece--char .ch-img img:first-child {
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7));
+}
+.ch-xray {
+  position: absolute;
+  inset: 0;
+  filter: grayscale(1) invert(1) contrast(1.45) sepia(1) hue-rotate(160deg) saturate(2.2) brightness(1.05);
+  clip-path: circle(var(--r) at var(--mx) var(--my));
+  transition: clip-path 0.25s var(--ease-out);
+}
+.ch-piece--ink .ch-xray {
+  filter: invert(1) brightness(0.3) sepia(1) hue-rotate(160deg) saturate(4);
+  background: #9fdcff;
+}
+
+.ch-cap {
+  margin-top: 0.75rem;
+  font-size: var(--t-sm);
+  font-weight: 650;
+  font-stretch: 108%;
+}
+
+/* Mobile and reduced motion: a plain stack */
+@media (max-width: 900px) {
+  .chars {
+    height: auto;
+    padding: clamp(5rem, 11vh, 7rem) var(--gutter) 3rem;
+  }
+  .chars-head {
+    position: static;
+    margin-bottom: 2rem;
+  }
+  .chars-stage,
+  .chars-world {
+    position: static;
+    perspective: none;
+  }
+  .chars-world {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .ch-piece,
+  .ch-piece--ink {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .chars {
+    height: auto;
+    padding: clamp(5rem, 11vh, 7rem) var(--gutter) 4rem;
+  }
+  .chars-head {
+    position: static;
+    margin-bottom: 2.5rem;
+  }
+  .chars-stage,
+  .chars-world {
+    position: static;
+    perspective: none;
+  }
+  .chars-world {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .ch-piece,
+  .ch-piece--ink {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+}

@@ -1,122 +1,220 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Magnetic from './Magnetic';
-import { splitIntoChars } from '../utils/splitChars';
+import { useEffect, useRef, useState } from 'react';
+import { gsap, ScrollTrigger, prefersReducedMotion, scrollToTarget, visibleLoop } from '../lib/motion';
+import { createLogoParticles } from '../gl/logoParticles';
 import './Hero.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const TAN = Math.tan((16 * Math.PI) / 180);
+const DIR = { x: Math.cos((16 * Math.PI) / 180), y: -Math.sin((16 * Math.PI) / 180) }; // along the blade, rising right
+const UP = { x: DIR.y, y: -DIR.x }; // normal, pointing up-left
 
+/** Scene 01: the mark as a particle sculpture, cut along its own katana as you scroll. */
 export default function Hero({ ready }) {
-  const wrapRef = useRef(null);
   const sectionRef = useRef(null);
-  const videoWrapRef = useRef(null);
-  const videoRef = useRef(null);
-  const contentRef = useRef(null);
-  const slashRef = useRef(null);
-  const scrollHintRef = useRef(null);
-  const titleLine1 = useRef(null);
-  const titleLine2 = useRef(null);
-  const titleLine3 = useRef(null);
+  const stageRef = useRef(null);
+  const canvasRef = useRef(null);
+  const titleRef = useRef(null);
+  const topRef = useRef(null);
+  const bottomRef = useRef(null);
+  const bladeRef = useRef(null);
+  const bladeLineRef = useRef(null);
+  const footRef = useRef(null);
+  const hintRef = useRef(null);
+  const glRef = useRef(null);
+  const [glFailed, setGlFailed] = useState(false);
 
+  // WebGL scene
+  useEffect(() => {
+    let disposed = false;
+    let stopLoop = () => {};
+    const canvas = canvasRef.current;
+    const mobile = window.matchMedia('(max-width: 900px)').matches;
+    createLogoParticles(canvas, { src: '/brand/kata-logo.png', mobile })
+      .then((gl) => {
+        if (disposed) return gl.destroy();
+        glRef.current = gl;
+        if (prefersReducedMotion()) gl.set({ assemble: 1 });
+        stopLoop = visibleLoop(stageRef.current, gl.render);
+      })
+      .catch(() => setGlFailed(true));
+
+    const onResize = () => glRef.current?.resize();
+    window.addEventListener('resize', onResize);
+    return () => {
+      disposed = true;
+      stopLoop();
+      window.removeEventListener('resize', onResize);
+      glRef.current?.destroy();
+      glRef.current = null;
+    };
+  }, []);
+
+  // Pointer: particles part around it, the mark tilts toward it
+  useEffect(() => {
+    const stage = stageRef.current;
+    const move = (e) => glRef.current?.setPointer(e.clientX, e.clientY);
+    const leave = () => glRef.current?.leavePointer();
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerleave', leave);
+    return () => {
+      stage.removeEventListener('pointermove', move);
+      stage.removeEventListener('pointerleave', leave);
+    };
+  }, []);
+
+  // Geometry of the cut through the title, kept in step with layout
+  useEffect(() => {
+    const layout = () => {
+      const t = titleRef.current;
+      const stage = stageRef.current;
+      if (!t || !stage) return;
+      const w = t.offsetWidth;
+      const h = t.offsetHeight;
+      t.style.setProperty('--cut-l', `${h / 2 + (TAN * w) / 2}px`);
+      t.style.setProperty('--cut-r', `${h / 2 - (TAN * w) / 2}px`);
+      // the flash line passes through the title's centre at the same angle
+      const sr = stage.getBoundingClientRect();
+      const tr = t.getBoundingClientRect();
+      const cx = tr.left - sr.left + w / 2;
+      const cy = tr.top - sr.top + h / 2;
+      const yAtCentre = cy - TAN * (sr.width / 2 - cx);
+      bladeRef.current.style.top = `${yAtCentre}px`;
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(titleRef.current);
+    ro.observe(stageRef.current);
+    return () => ro.disconnect();
+  }, []);
+
+  // Intro: the mark assembles, the title de-squeezes like an anamorphic lens
   useEffect(() => {
     if (!ready) return;
-
-    const ctx = gsap.context(() => {
-      const chars1 = titleLine1.current?.querySelectorAll('.char') || [];
-      const chars2 = titleLine2.current?.querySelectorAll('.char') || [];
-      const chars3 = titleLine3.current?.querySelectorAll('.char') || [];
-      const allChars = [...chars1, ...chars2, ...chars3];
-
-      gsap.set(allChars, { y: '110%', opacity: 0, rotateX: -40 });
-      gsap.set([contentRef.current?.querySelector('.hero-eyebrow'), contentRef.current?.querySelector('.hero-sub'), contentRef.current?.querySelector('.hero-cta')], {
-        opacity: 0,
-        y: 30,
-      });
-      gsap.set(slashRef.current, { scaleX: 0 });
-      gsap.set(scrollHintRef.current, { opacity: 0 });
-
-      const intro = gsap.timeline({ delay: 0.15 });
-      intro
-        .to(slashRef.current, { scaleX: 1, duration: 0.8, ease: 'power4.inOut' })
-        .to(allChars, { y: '0%', opacity: 1, rotateX: 0, duration: 1, stagger: 0.025, ease: 'power4.out' }, '-=0.5')
-        .to(contentRef.current?.querySelector('.hero-eyebrow'), { opacity: 1, y: 0, duration: 0.7 }, '-=0.6')
-        .to(contentRef.current?.querySelector('.hero-sub'), { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
-        .to(contentRef.current?.querySelector('.hero-cta'), { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
-        .to(scrollHintRef.current, { opacity: 1, duration: 0.6 }, '-=0.3');
-
-      const pinTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wrapRef.current,
-          start: 'top top',
-          end: '+=130%',
-          pin: sectionRef.current,
-          scrub: 1.2,
-          anticipatePin: 1,
+    if (prefersReducedMotion()) {
+      gsap.set([titleRef.current, footRef.current, hintRef.current], { autoAlpha: 1 });
+      return;
+    }
+    const assemble = { v: 0 };
+    const tl = gsap.timeline();
+    tl.to(assemble, {
+      v: 1,
+      duration: 2.6,
+      ease: 'power2.out',
+      onUpdate: () => glRef.current?.set({ assemble: assemble.v }),
+    })
+      .fromTo(
+        titleRef.current,
+        { autoAlpha: 0, '--wdth': 62, letterSpacing: '0.12em' },
+        {
+          autoAlpha: 1,
+          '--wdth': () => (window.innerWidth < 900 ? 100 : 125),
+          letterSpacing: '-0.02em',
+          duration: 1.6,
+          ease: 'expo.out',
         },
-      });
-
-      pinTl
-        .to(videoWrapRef.current, { scale: 1.15, opacity: 0.25, ease: 'none' }, 0)
-        .to(contentRef.current, { y: -80, opacity: 0, ease: 'none' }, 0)
-        .to(slashRef.current, { scaleX: 3, rotate: -35, opacity: 0.3, ease: 'none' }, 0)
-        .to(scrollHintRef.current, { opacity: 0, ease: 'none' }, 0);
-
-      if (videoRef.current) {
-        gsap.to(videoRef.current, {
-          scale: 1.2,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: wrapRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-    }, wrapRef);
-
-    return () => ctx.revert();
+        0.25
+      )
+      .fromTo(footRef.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0.9)
+      .fromTo(hintRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.6);
+    // if WebGL is late, make sure it lands assembled
+    const late = setTimeout(() => glRef.current?.set({ assemble: 1 }), 3200);
+    return () => {
+      clearTimeout(late);
+      tl.kill();
+    };
   }, [ready]);
 
+  // Scroll: the cut
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const prog = { cut: 0, scatter: 0 };
+      const k = () => Math.min(window.innerWidth * 0.12, 180); // slide along the blade
+      const m = () => Math.min(window.innerWidth * 0.025, 34); // open along the normal
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: '+=150%',
+          pin: stageRef.current,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+      tl.fromTo(bladeLineRef.current, { scaleX: 0 }, { scaleX: 1, duration: 0.12 }, 0)
+        .fromTo(bladeRef.current, { opacity: 1 }, { opacity: 0, duration: 0.18 }, 0.2)
+        .to(prog, { cut: 1, duration: 0.55, onUpdate: () => glRef.current?.set({ cut: prog.cut }) }, 0.06)
+        .to(
+          topRef.current,
+          { x: () => -DIR.x * k() + UP.x * m(), y: () => -DIR.y * k() + UP.y * m(), duration: 0.55 },
+          0.06
+        )
+        .to(
+          bottomRef.current,
+          { x: () => DIR.x * k() - UP.x * m(), y: () => DIR.y * k() - UP.y * m(), duration: 0.55 },
+          0.06
+        )
+        .to(hintRef.current, { autoAlpha: 0, duration: 0.1 }, 0)
+        .to(prog, { scatter: 1, duration: 0.5, onUpdate: () => glRef.current?.set({ scatter: prog.scatter }) }, 0.5)
+        .to([titleRef.current, footRef.current], { autoAlpha: 0, y: -40, duration: 0.3 }, 0.62);
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="hero-wrap" ref={wrapRef}>
-      <section id="hero" ref={sectionRef} data-section="hero">
-        <div className="hero-slash" ref={slashRef} aria-hidden="true" />
-        <div className="hero-bg" ref={videoWrapRef}>
-          <video ref={videoRef} autoPlay muted loop playsInline>
-            <source src="/kata_reel.mp4" type="video/mp4" />
-          </video>
-          <div className="hero-vignette" />
+    <section id="top" className="hero" ref={sectionRef} aria-labelledby="hero-title">
+      <div className="hero-stage" ref={stageRef}>
+        <canvas className="hero-canvas" ref={canvasRef} aria-hidden="true" />
+        {glFailed && <img className="hero-fallback" src="/brand/kata-logo-inverse.png" alt="" />}
+        <div className="hero-blade" ref={bladeRef} aria-hidden="true">
+          <span ref={bladeLineRef} />
         </div>
-        <div className="hero-content" ref={contentRef}>
-          <p className="hero-eyebrow">🇷🇼 House of Katanites — Kigali</p>
-          <h1 className="hero-title">
-            <span className="hero-line" ref={titleLine1} aria-label="KATA">
-              {splitIntoChars('KATA')}
+
+        <div className="hero-copy">
+          <h1 id="hero-title" className="hero-title" ref={titleRef}>
+            <span className="sr-only">Kata Dimension</span>
+            <span className="hero-half hero-half--top" ref={topRef} aria-hidden="true">
+              <span>Kata</span>
+              <span>Dimension</span>
             </span>
-            <span className="hero-line y-line" ref={titleLine2} aria-label="/DIMEN">
-              <span className="char y">/</span>
-              {splitIntoChars('DIMEN')}
-            </span>
-            <span className="hero-line" ref={titleLine3} aria-label="SION">
-              {splitIntoChars('SION')}
+            <span className="hero-half hero-half--bottom" ref={bottomRef} aria-hidden="true">
+              <span>Kata</span>
+              <span>Dimension</span>
             </span>
           </h1>
-          <p className="hero-sub">
-            Brutalist animation films. VFX + CGI. Motion graphics that cut like a katana.
-          </p>
-          <Magnetic strength={0.25}>
-            <a href="#book" className="hero-cta">
-              <span>⚔</span> Book a Project
-            </a>
-          </Magnetic>
+          <div className="hero-foot" ref={footRef}>
+            <p className="hero-lede">
+              A creative studio in Kigali for brand identity, film, animation, VFX, characters, games and VR.
+            </p>
+            <div className="hero-ctas">
+              <a
+                className="btn"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget('#contact');
+                }}
+              >
+                Book a project
+              </a>
+              <a
+                className="btn btn--ghost"
+                href="#reel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget('#reel');
+                }}
+              >
+                Watch the reel
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="hero-scroll-hint" ref={scrollHintRef}>
-          <span>Scroll to cut</span>
-          <div className="hero-scroll-line" />
-        </div>
-      </section>
-    </div>
+
+        <p className="hero-hint" ref={hintRef}>
+          Scroll to cut
+        </p>
+      </div>
+    </section>
   );
 }

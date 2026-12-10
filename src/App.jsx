@@ -1,53 +1,74 @@
-import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Preloader from './components/Preloader';
-import BinaryRain from './components/BinaryRain';
-import FilmGrain from './components/FilmGrain';
-import Navbar from './components/Navbar';
+import { useCallback, useEffect, useState } from 'react';
+import { ScrollTrigger, startScroll, watchLayout, gsap, prefersReducedMotion } from './lib/motion';
+import Slate from './components/Slate';
+import Hud from './components/Hud';
+import Nav from './components/Nav';
 import Hero from './components/Hero';
-import Marquee from './components/Marquee';
-import Manifesto from './components/Manifesto';
-import WorkStrip from './components/WorkStrip';
-import CutTape from './components/CutTape';
-import Team from './components/Team';
-import Book from './components/Book';
+import Reel from './components/Reel';
+import Statement from './components/Statement';
+import Services from './components/Services';
+import Passes from './components/Passes';
+import Refresh from './components/Refresh';
+import Reels from './components/Reels';
+import Characters from './components/Characters';
+import Katanites from './components/Katanites';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
-import ThreeBackground from './components/ThreeBackground';
-import ScrollProgress from './components/ScrollProgress';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
-import './App.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  useSmoothScroll();
+  const onSlateDone = useCallback(() => setReady(true), []);
 
   useEffect(() => {
-    if (!ready) return;
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
-    return () => clearTimeout(timer);
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    startScroll();
+    const stop = watchLayout();
+    return stop;
+  }, []);
+
+  // Headings de-squeeze like an anamorphic lens as they come into frame.
+  useEffect(() => {
+    if (!ready || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('[data-desqueeze]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { '--wdth': 64 },
+          {
+            '--wdth': Number(el.dataset.desqueeze) || 112,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.6 },
+          }
+        );
+      });
+    });
+    const t = setTimeout(() => ScrollTrigger.refresh(), 150);
+    return () => {
+      clearTimeout(t);
+      ctx.revert();
+    };
   }, [ready]);
 
   return (
     <>
-      <Preloader onComplete={() => setReady(true)} />
-      <BinaryRain />
-      <FilmGrain />
-      <CustomCursor />
-      <ThreeBackground />
-      <ScrollProgress />
-      <Navbar ready={ready} />
-      <main className={ready ? 'main-ready' : 'main-loading'}>
+      <a className="skip-link" href="#contact">
+        Skip to booking
+      </a>
+      <Slate onDone={onSlateDone} />
+      <Nav ready={ready} />
+      <Hud />
+      <main id="main">
         <Hero ready={ready} />
-        <Marquee />
-        <Manifesto />
-        <WorkStrip />
-        <CutTape />
-        <Team />
-        <Book />
+        <Reel />
+        <Statement />
+        <Services />
+        <Passes />
+        <Refresh />
+        <Reels />
+        <Characters />
+        <Katanites />
+        <Contact />
       </main>
       <Footer />
     </>

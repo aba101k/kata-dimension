@@ -1,39 +1,55 @@
-footer {
-  padding: 40px 48px;
-  border-top: 1px solid var(--dim);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.footer {
+  position: relative;
+  padding-bottom: 4.5rem;
 }
-
-.f-logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 22px;
-  letter-spacing: 0.08em;
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 5rem) var(--gutter) 2rem;
 }
-
-.f-logo span {
-  color: var(--slash);
+.footer-ascii {
+  width: 100%;
+  aspect-ratio: 2542 / 1886;
 }
-
-.f-copy {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
 }
-
-.f-ig a {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--slash);
+.footer-h {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--graphite);
+}
+.footer-cols p {
+  margin: 0 0 0.4rem;
+}
+.footer-cols a {
   text-decoration: none;
+  font-weight: 560;
+}
+.footer-cols a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.footer-muted {
+  color: var(--graphite);
+}
+.footer-legal {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  font-size: var(--t-xs);
+  color: var(--graphite);
 }
 
-@media (max-width: 900px) {
-  footer {
-    flex-direction: column;
-    gap: 14px;
-    padding: 28px 24px;
-    text-align: center;
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
   }
 }

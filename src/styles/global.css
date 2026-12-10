@@ -1,0 +1,259 @@
+/* ------------------------------------------------------------------
+   Kata Dimension — tokens
+   The interface is the slate: black and white. Colour belongs to the work.
+   Red is the camera tally: it only ever means "recording / live / error".
+------------------------------------------------------------------- */
+:root {
+  --slate: #000000;
+  --chalk: #f2f2f0;
+  --graphite: #8c8c8c;
+  --smoke: #4a4a4a;
+  --rule: #262626;
+  --tally: #ff2a1a;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  /* Type scale: a 1.333 ratio from 17px body, display sizes fluid */
+  --t-xs: 0.8125rem; /* 13 */
+  --t-sm: 0.9375rem; /* 15 */
+  --t-md: 1.0625rem; /* 17 body */
+  --t-lg: 1.375rem; /* 22 */
+  --t-xl: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem);
+  --t-2xl: clamp(2.6rem, 1.4rem + 4.2vw, 5.4rem);
+  --t-3xl: clamp(3.4rem, 1rem + 9vw, 11rem);
+
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --max: 1440px;
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The katana in the logo crosses the board at about -16°. Every cut on the page uses it. */
+  --blade: -16deg;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--slate);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--slate);
+  color: var(--chalk);
+  font-family: var(--font);
+  font-size: var(--t-md);
+  line-height: 1.5;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--chalk);
+  color: var(--slate);
+}
+
+:focus-visible {
+  outline: 2px solid var(--chalk);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--chalk);
+  color: var(--slate);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Shared type ---------- */
+.display {
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.h2 {
+  font-size: var(--t-2xl);
+  font-weight: 760;
+  font-stretch: 112%;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: var(--t-lg);
+  line-height: 1.45;
+  color: var(--chalk);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.body {
+  color: #c6c6c4;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.meta {
+  font-size: var(--t-xs);
+  font-stretch: 75%;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  color: var(--graphite);
+}
+
+/* ---------- Buttons: the slate board — chalk plate, black type ---------- */
+.btn {
+  --h: 3.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--h);
+  padding: 0 1.4rem;
+  border: 1px solid var(--chalk);
+  background: var(--chalk);
+  color: var(--slate);
+  font-weight: 650;
+  font-stretch: 110%;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s var(--ease-cut);
+}
+.btn::after {
+  /* the hover is a cut: a black wedge slices across along the blade angle */
+  content: '';
+  position: absolute;
+  inset: -50% -20%;
+  background: var(--slate);
+  transform: translateX(-110%) skewX(calc(var(--blade) * -1));
+  transition: transform 0.45s var(--ease-cut);
+  z-index: -1;
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--chalk);
+}
+.btn:hover::after,
+.btn:focus-visible::after {
+  transform: translateX(0) skewX(calc(var(--blade) * -1));
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--chalk);
+}
+.btn--ghost::after {
+  background: var(--chalk);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--slate);
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* ---------- Sections ---------- */
+.scene {
+  position: relative;
+  padding: clamp(5rem, 12vh, 9rem) var(--gutter);
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* Clapper-stick rule: the striped bar from the slate, used between scenes */
+.clapper-rule {
+  height: 14px;
+  background: repeating-linear-gradient(
+    calc(90deg + var(--blade) * -2.2),
+    var(--chalk) 0 22px,
+    var(--slate) 22px 44px
+  );
+  border-block: 1px solid var(--chalk);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Headings that de-squeeze on scroll (see App.jsx). GSAP drives --wdth inline. */
+[data-desqueeze] {
+  font-variation-settings: 'wdth' var(--wdth, 112);
+}

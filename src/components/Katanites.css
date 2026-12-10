@@ -1,0 +1,109 @@
+.team-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+}
+.team-head .h2 {
+  --wdth: 112;
+  font-variation-settings: 'wdth' var(--wdth);
+}
+.team-head .body {
+  max-width: 40ch;
+}
+
+.team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.team-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 2.4vh, 1.6rem) 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.team-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.team-handle {
+  position: relative;
+  justify-self: start;
+  font-size: var(--t-xl);
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  padding: 0.1em 0.3em;
+  margin-left: -0.3em;
+}
+.team-lock {
+  position: absolute;
+  inset: -6px;
+  --c: var(--chalk);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 14px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 14px,
+    linear-gradient(var(--c), var(--c)) top right / 14px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 14px,
+    linear-gradient(var(--c), var(--c)) bottom left / 14px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 14px,
+    linear-gradient(var(--c), var(--c)) bottom right / 14px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity 0.2s, transform 0.4s var(--ease-out);
+}
+.team-lock::after {
+  content: 'locked';
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  font-size: 11px;
+  font-weight: 650;
+  font-stretch: 75%;
+  letter-spacing: 0.02em;
+  padding: 1px 5px;
+  background: var(--chalk);
+  color: var(--slate);
+}
+.team-row:hover .team-lock,
+.team-row:focus-visible .team-lock {
+  opacity: 1;
+  transform: none;
+}
+
+.team-craft {
+  color: #bdbdbb;
+}
+.team-go {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--graphite);
+  transition: color 0.25s;
+}
+.team-row:hover .team-go,
+.team-row:focus-visible .team-go {
+  color: var(--chalk);
+}
+
+@media (max-width: 760px) {
+  .team-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .team-row {
+    grid-template-columns: 1fr auto;
+  }
+  .team-craft {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: var(--t-sm);
+  }
+}
