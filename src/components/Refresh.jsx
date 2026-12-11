@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import { REFRESHES } from '../data/content';
+import { REFRESHES, SECTIONS } from '../data/content';
 import './Refresh.css';
 
 const Row = ({ text, className }) => (
@@ -37,9 +37,9 @@ export default function Refresh() {
       <div className="scene refresh-head">
         <div className="wrap">
           <h2 id="refresh-title" className="h2" data-desqueeze="112">
-            Brand refresh
+            {SECTIONS.refresh.title}
           </h2>
-          <p className="body">Some brands need a new name. Some need the same name, drawn better. Two from the studio.</p>
+          {SECTIONS.refresh.intro && <p className="body">{SECTIONS.refresh.intro}</p>}
         </div>
       </div>
 
@@ -54,10 +54,12 @@ export default function Refresh() {
             <h3 id={`rf-${r.id}`} className="rf-title">
               {r.from === r.to ? `${r.to}, refreshed` : `${r.from} became ${r.to}`}
             </h3>
-            <p className="body">{r.line}</p>
-            <a className="rf-link" href={r.reel} target="_blank" rel="noreferrer">
-              Watch the refresh on Instagram
-            </a>
+            {r.line && <p className="body">{r.line}</p>}
+            {r.reel && (
+              <a className="rf-link" href={r.reel} target="_blank" rel="noreferrer">
+                Watch the refresh on Instagram
+              </a>
+            )}
           </div>
         </article>
       ))}

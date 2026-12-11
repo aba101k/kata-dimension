@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { drawAscii, drawHalftone, dotMatrixSign } from '../lib/raster';
 import { visibleLoop, prefersReducedMotion } from '../lib/motion';
 
@@ -22,15 +22,16 @@ function useCanvasEffect(draw) {
 }
 
 const halftone = (c) => drawHalftone(c, '/brand/kata-logo-inverse-sm.png', { cell: 6, contain: true });
-const ascii = (c) => drawAscii(c, '/work/cut-court-runner-sm.webp', { cell: 8, contain: true, gamma: 0.55 });
+const ASCII_DEFAULT = '/work/cut-court-runner-sm.webp';
 
 function Halftone() {
   const ref = useCanvasEffect(halftone);
   return <canvas ref={ref} className="sv-canvas" aria-hidden="true" />;
 }
 
-function Ascii() {
-  const ref = useCanvasEffect(ascii);
+function Ascii({ src }) {
+  const draw = useCallback((c) => drawAscii(c, src || ASCII_DEFAULT, { cell: 8, contain: true, gamma: 0.55 }), [src]);
+  const ref = useCanvasEffect(draw);
   return <canvas ref={ref} className="sv-canvas" aria-hidden="true" />;
 }
 
@@ -122,7 +123,7 @@ export default function ServiceVisual({ fx, img }) {
     case 'ascii':
       return (
         <div className="sv sv--ascii">
-          <Ascii />
+          <Ascii src={img} />
         </div>
       );
     case 'stereo':

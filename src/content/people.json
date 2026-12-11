@@ -1,0 +1,46 @@
+{
+  "team": [
+    {
+      "handle": "@aba101k",
+      "craft": "Creative direction and technology",
+      "instagram": "https://www.instagram.com/aba101k/"
+    },
+    {
+      "handle": "@ju_les_95",
+      "craft": "Illustration and visual art",
+      "instagram": "https://www.instagram.com/ju_les_95/"
+    },
+    {
+      "handle": "@jx_stana",
+      "craft": "Design and animation",
+      "instagram": "https://www.instagram.com/jx_stana/"
+    },
+    {
+      "handle": "@muhire_00",
+      "craft": "Art direction and cinematics",
+      "instagram": "https://www.instagram.com/muhire_00/"
+    },
+    {
+      "handle": "@i_migue_.l",
+      "craft": "Cinematography and VFX",
+      "instagram": "https://www.instagram.com/i_migue_.l/"
+    }
+  ],
+  "hallOfFame": [
+    {
+      "handle": "@mucyo_jehovanis",
+      "role": "VFX editor",
+      "instagram": "https://www.instagram.com/mucyo_jehovanis/"
+    },
+    {
+      "handle": "@oliver_heroo",
+      "role": "3D artist",
+      "instagram": "https://www.instagram.com/oliver_heroo/"
+    },
+    {
+      "handle": "@_nzizae",
+      "role": "Filmmaker and cinematographer",
+      "instagram": "https://www.instagram.com/_nzizae/"
+    }
+  ]
+}

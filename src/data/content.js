@@ -1,23 +1,73 @@
-export const STUDIO_EMAIL = 'katadimension@gmail.com';
+/**
+ * Site content. The words, lists and images live in src/content/*.json, which the CMS at /admin edits.
+ * This module reads them, fills gaps an editor may leave, and keeps the shapes the components expect.
+ */
+import site from '../content/site.json';
+import sections from '../content/sections.json';
+import services from '../content/services.json';
+import passes from '../content/passes.json';
+import refreshes from '../content/refreshes.json';
+import reels from '../content/reels.json';
+import characters from '../content/characters.json';
+import people from '../content/people.json';
+
+const text = (v, fallback = '') => (typeof v === 'string' && v.trim() ? v.trim() : fallback);
+const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
+const slug = (s, i) => `${String(s || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${i}`;
+const igProfile = (handle) => `https://www.instagram.com/${String(handle).replace(/^@/, '').trim()}/`;
+
+export const STUDIO_EMAIL = text(site.email, 'katadimension@gmail.com');
 
 export const LINKS = {
-  instagram: 'https://www.instagram.com/kata.dimension/',
-  a1a: 'https://aba1.art',
+  instagram: text(site.instagram, 'https://www.instagram.com/kata.dimension/'),
+  instagramHandle: text(site.instagramHandle, '@kata.dimension'),
+  a1a: text(site.a1a, 'https://aba1.art'),
   email: `mailto:${STUDIO_EMAIL}`,
 };
+
+const section = (key, fallbackTitle, fallbackIntro = '') => ({
+  title: text(sections[key]?.title, fallbackTitle),
+  intro: text(sections[key]?.intro, fallbackIntro),
+});
+
+/** Section headings and intro lines. */
+export const SECTIONS = {
+  reel: section('reel', 'Showreel'),
+  work: section('work', 'What we make'),
+  passes: section('passes', 'Eight ways to see a frame'),
+  refresh: section('refresh', 'Brand refresh'),
+  shot: section('shot', 'Shot by Kata'),
+  characters: section('characters', 'Characters for games and film'),
+  team: section('team', 'The Katanites'),
+  hallOfFame: section('hallOfFame', 'Hall of Fame'),
+  contact: {
+    bookTitle: text(sections.contact?.bookTitle, 'Book a project'),
+    bookIntro: text(sections.contact?.bookIntro),
+    helloTitle: text(sections.contact?.helloTitle, 'Say hello'),
+    helloIntro: text(sections.contact?.helloIntro),
+  },
+};
+
+export const HERO = {
+  lede: text(site.heroLede),
+};
+
+export const STATEMENT = list(site.statement).map((l) => text(l)).filter(Boolean);
+export const STATEMENT_SIGN = text(site.statementSign);
 
 /** The page is cut like a film: each section is a scene on the timeline. */
 export const SCENES = [
   { id: 'top', title: 'Kata Dimension' },
-  { id: 'reel', title: 'Showreel' },
+  { id: 'reel', title: SECTIONS.reel.title },
   { id: 'studio', title: 'The studio' },
-  { id: 'work', title: 'What we make' },
+  { id: 'work', title: SECTIONS.work.title },
   { id: 'passes', title: 'Eight passes' },
-  { id: 'refresh', title: 'Brand refresh' },
-  { id: 'shot', title: 'Shot by Kata' },
+  { id: 'refresh', title: SECTIONS.refresh.title },
+  { id: 'shot', title: SECTIONS.shot.title },
   { id: 'characters', title: 'Characters' },
-  { id: 'katanites', title: 'The Katanites' },
-  { id: 'contact', title: 'Book a project' },
+  { id: 'katanites', title: SECTIONS.team.title },
+  { id: 'hall-of-fame', title: SECTIONS.hallOfFame.title },
+  { id: 'contact', title: SECTIONS.contact.bookTitle },
 ];
 
 export const NAV = [
@@ -27,146 +77,61 @@ export const NAV = [
   { href: '#katanites', label: 'Studio' },
 ];
 
-export const STATEMENT = [
-  'We are artists, filmmakers and engineers',
-  'working out of Kigali, for brands anywhere.',
-  'We design the mark. We shoot the film.',
-  'We draw the character, then build the game',
-  'and the world you walk through in VR.',
-];
+/** Card treatments a service can use. Keep in step with public/admin/config.js. */
+export const FX = ['halftone-logo', 'film', 'extrude', 'dotmatrix', 'tracking', 'ink', 'xray-video', 'ascii', 'stereo', 'cutout', 'plain'];
 
 /** What we make. `fx` picks the treatment that shows the craft on each card. */
-export const SERVICES = [
-  {
-    id: 'brand',
-    title: 'Brand identity',
-    line: 'Logos, identity systems and full brand refreshes.',
-    tools: ['Illustrator', 'Figma', 'Affinity'],
-    fx: 'halftone-logo',
-  },
-  {
-    id: 'film',
-    title: 'Film & cinematography',
-    line: 'Brand films, commercials and documentary shoots for businesses.',
-    tools: ['Cinema cameras', 'DaVinci Resolve'],
-    fx: 'film',
-  },
-  {
-    id: 'product',
-    title: 'Product visualization',
-    line: 'Photoreal 3D renders and ad spots, ready before the product is.',
-    tools: ['Blender', 'Cinema 4D', 'Substance'],
-    fx: 'extrude',
-    img: '/work/ink-guitar.webp',
-  },
-  {
-    id: 'motion',
-    title: 'Motion graphics',
-    line: 'Title sequences, promos and broadcast graphics.',
-    tools: ['After Effects', 'Cinema 4D', 'DaVinci Resolve'],
-    fx: 'dotmatrix',
-  },
-  {
-    id: 'animation',
-    title: '3D animation',
-    line: 'Rigging, keyframing and motion tracking for cinematic sequences.',
-    tools: ['Blender', 'Maya', 'ZBrush'],
-    fx: 'tracking',
-    img: '/work/char-drummer-sm.webp',
-  },
-  {
-    id: 'illustration',
-    title: '2D illustration',
-    line: 'Hand-drawn ink, digital painting and comics.',
-    tools: ['Procreate', 'Clip Studio'],
-    fx: 'ink',
-    img: '/work/ink-portrait.webp',
-  },
-  {
-    id: 'vfx',
-    title: 'VFX & CGI',
-    line: 'Compositing, simulation and clean-up for film, music videos and ads.',
-    tools: ['Blender', 'After Effects', 'DaVinci Resolve'],
-    fx: 'xray-video',
-  },
-  {
-    id: 'characters',
-    title: 'Characters',
-    line: 'Characters for games and animated film, from first sketch to rig.',
-    tools: ['Procreate', 'ZBrush', 'Blender'],
-    fx: 'cutout',
-    img: '/work/cut-wolf-warden-sm.webp',
-  },
-  {
-    id: 'games',
-    title: 'Video games',
-    line: 'Game worlds, the characters in them and the code that runs them.',
-    tools: ['Three.js', 'Blender', 'Narrative design'],
-    fx: 'ascii',
-    img: '/work/cut-court-runner-sm.webp',
-  },
-  {
-    id: 'vr',
-    title: 'VR & immersive',
-    line: 'Virtual reality and web experiences you can walk through.',
-    tools: ['WebVR', 'Three.js', 'WebGL'],
-    fx: 'stereo',
-    img: '/work/char-staff-bearer-sm.webp',
-  },
-];
+export const SERVICES = list(services.items)
+  .filter((s) => text(s.title))
+  .map((s, i) => ({
+    id: slug(s.title, i),
+    title: text(s.title),
+    line: text(s.line),
+    tools: list(s.tools).map((t) => text(t)).filter(Boolean),
+    fx: FX.includes(s.fx) ? s.fx : 'plain',
+    img: text(s.image) || undefined,
+  }));
 
-/** The render passes demo: one frame, eight ways of seeing it. */
-export const PASSES = [
-  { id: 'depth', name: 'Depth map', use: 'Reads distance from the lens. We use it to place fog, focus and 3D layers.' },
-  { id: 'xray', name: 'X-ray', use: 'Shows the structure under the paint, for product cutaways and reveals.' },
-  { id: 'threshold', name: 'Threshold', use: 'Cuts the frame to pure black and white to test a silhouette.' },
-  { id: 'ascii', name: 'ASCII', use: 'Rebuilds the frame out of type, for titles and terminal graphics.' },
-  { id: 'tracking', name: 'Tracking', use: 'Locks graphics and effects to things that move.' },
-  { id: 'cctv', name: 'CCTV', use: 'A found-footage look for trailers, ads and music videos.' },
-  { id: 'halftone', name: 'Halftone', use: 'Print dots for posters, packaging and merch.' },
-  { id: 'dotmatrix', name: 'Dot matrix', use: 'Turns any shot into LED-wall and stadium-screen content.' },
-];
+/** The render passes demo: one frame, eight ways of seeing it. The order is fixed by the shader. */
+const PASS_IDS = ['depth', 'xray', 'threshold', 'ascii', 'tracking', 'cctv', 'halftone', 'dotmatrix'];
+const PASS_NAMES = ['Depth map', 'X-ray', 'Threshold', 'ASCII', 'Tracking', 'CCTV', 'Halftone', 'Dot matrix'];
+export const PASSES = PASS_IDS.map((id, i) => ({
+  id,
+  name: text(passes.items?.[i]?.name, PASS_NAMES[i]),
+  use: text(passes.items?.[i]?.use),
+}));
 
-const ig = (code) => `https://www.instagram.com/reel/${code}/`;
+export const REFRESHES = list(refreshes.items)
+  .filter((r) => text(r.to))
+  .map((r, i) => ({
+    id: slug(r.to, i),
+    from: text(r.from, text(r.to)),
+    to: text(r.to),
+    line: text(r.line),
+    reel: text(r.reel) || undefined,
+  }));
 
-export const REFRESHES = [
-  {
-    id: 'letzod',
-    from: 'Stride to Conquer',
-    to: "Letz'od",
-    line: "Stride, the street apparel line, became Letz'od: a new name, a new mark and a new set of type.",
-    reel: ig('Dfo9XFBMLes'),
-  },
-  {
-    id: 'coca',
-    from: 'Call of Codes',
-    to: 'Call of Codes',
-    line: 'The school for creators who code. Same name, a redrawn mark and an identity built for screens.',
-    reel: ig('DbJTraBM3nK'),
-  },
-];
+const CAMS = ['Cam A', 'Cam B', 'Cam C', 'Cam D', 'Cam E', 'Cam F'];
+export const REELS = list(reels.items)
+  .filter((r) => text(r.url))
+  .map((r, i) => ({
+    id: slug(r.cam || r.title, i),
+    cam: text(r.cam, CAMS[i] || `Cam ${i + 1}`),
+    title: text(r.title),
+    url: text(r.url),
+  }));
 
-export const REELS = [
-  { id: 'cam-a', cam: 'Cam A', title: 'Filmmaking for brands', url: ig('DglJdIQMknh') },
-  { id: 'cam-b', cam: 'Cam B', title: 'Product visualization in 3D', url: ig('DYEoHFfOM7l') },
-  { id: 'cam-c', cam: 'Cam C', title: 'Cinematography', url: ig('DaoC-bPuRiZ') },
-];
+export const CHARACTERS = list(characters.items)
+  .filter((c) => text(c.image))
+  .map((c) => ({ src: text(c.image), alt: text(c.alt, text(c.caption)), caption: text(c.caption) }));
 
-export const CHARACTERS = [
-  { src: '/work/cut-staff-bearer.webp', alt: 'A cloaked figure in a skull collar holds a staff wrapped in violet energy.', caption: 'Staff bearer' },
-  { src: '/work/cut-masked-elder.webp', alt: 'A masked elder sits cross-legged holding a glowing heart, red smoke behind him.', caption: 'Masked elder' },
-  { src: '/work/cut-court-runner.webp', alt: 'A basketball player in a Rwanda-flag jacket drives with a burning ball.', caption: 'Court runner' },
-  { src: '/work/cut-drummer.webp', alt: 'A masked drummer plays an ingoma drum, violet sound pouring from his hands.', caption: 'Drummer' },
-  { src: '/work/cut-wolf-warden.webp', alt: 'A masked warrior with a staff stands beside a black-and-gold wolf.', caption: 'Wolf warden' },
-];
+export const TEAM = list(people.team)
+  .filter((t) => text(t.handle))
+  .map((t) => ({ handle: text(t.handle), craft: text(t.craft), href: text(t.instagram) || igProfile(t.handle) }));
 
-export const TEAM = [
-  { handle: '@aba101k', craft: 'Creative direction and technology', href: 'https://www.instagram.com/aba101k/' },
-  { handle: '@ju_les_95', craft: 'Illustration and visual art', href: 'https://www.instagram.com/ju_les_95/' },
-  { handle: '@jx_stana', craft: 'Design and animation', href: 'https://www.instagram.com/jx_stana/' },
-  { handle: '@muhire_00', craft: 'Art direction and cinematics', href: 'https://www.instagram.com/muhire_00/' },
-  { handle: '@i_migue_.l', craft: 'Cinematography and VFX', href: 'https://www.instagram.com/i_migue_.l/' },
-];
+export const HALL_OF_FAME = list(people.hallOfFame)
+  .filter((t) => text(t.handle))
+  .map((t) => ({ handle: text(t.handle), role: text(t.role), href: text(t.instagram) || igProfile(t.handle) }));
 
 /** Must match the lists in api/contact.js */
 export const FORM_SERVICES = [

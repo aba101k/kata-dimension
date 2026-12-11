@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { REELS } from '../data/content';
+import { REELS, SECTIONS } from '../data/content';
 import './Reels.css';
 
 const EMBED_SRC = 'https://www.instagram.com/embed.js';
@@ -69,9 +69,9 @@ export default function Reels() {
     <section id="shot" className="scene reels" ref={ref} aria-labelledby="shot-title">
       <div className="wrap reels-head">
         <h2 id="shot-title" className="h2" data-desqueeze="112">
-          Shot by Kata
+          {SECTIONS.shot.title}
         </h2>
-        <p className="body">Brand films, cinematography and 3D product spots, straight from our Instagram.</p>
+        {SECTIONS.shot.intro && <p className="body">{SECTIONS.shot.intro}</p>}
       </div>
       <div className="reels-row">
         {REELS.map((r) => (

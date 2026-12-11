@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, prefersReducedMotion, scrollToTarget, visibleLoop } from '../lib/motion';
 import { createLogoParticles } from '../gl/logoParticles';
+import { HERO } from '../data/content';
 import './Hero.css';
 
 const TAN = Math.tan((16 * Math.PI) / 180);
@@ -183,9 +184,7 @@ export default function Hero({ ready }) {
             </span>
           </h1>
           <div className="hero-foot" ref={footRef}>
-            <p className="hero-lede">
-              A creative studio in Kigali for brand identity, film, animation, VFX, characters, games and VR.
-            </p>
+            <p className="hero-lede">{HERO.lede}</p>
             <div className="hero-ctas">
               <a
                 className="btn"

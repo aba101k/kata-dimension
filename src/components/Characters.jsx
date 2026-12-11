@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import { CHARACTERS } from '../data/content';
+import { CHARACTERS, SECTIONS } from '../data/content';
 import './Characters.css';
 
 /** Cutouts ship at 1080 px and a 560 px "-sm" copy; phones show the grid, so they take the small one. */
@@ -72,11 +72,9 @@ export default function Characters() {
     <section id="characters" className="chars" ref={sectionRef} aria-labelledby="chars-title">
       <div className="chars-head">
         <h2 id="chars-title" className="h2" data-desqueeze="112">
-          Characters for games and film
+          {SECTIONS.characters.title}
         </h2>
-        <p className="body">
-          Designed and drawn by the Katanites. Move over a character to see it in x-ray.
-        </p>
+        {SECTIONS.characters.intro && <p className="body">{SECTIONS.characters.intro}</p>}
       </div>
       <div className="chars-stage">
         <div className="chars-world" ref={worldRef}>

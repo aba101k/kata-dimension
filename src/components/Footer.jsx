@@ -34,7 +34,7 @@ export default function Footer() {
             </p>
             <p>
               <a href={LINKS.instagram} target="_blank" rel="noreferrer">
-                Instagram @kata.dimension
+                Instagram {LINKS.instagramHandle}
               </a>
             </p>
             <p className="footer-muted">Kigali, Rwanda</p>

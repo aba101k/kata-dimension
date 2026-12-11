@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BUDGETS, FORM_SERVICES, LINKS, STUDIO_EMAIL, TIMELINES } from '../data/content';
+import { BUDGETS, FORM_SERVICES, LINKS, SECTIONS, STUDIO_EMAIL, TIMELINES } from '../data/content';
 import './Contact.css';
 
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -102,18 +102,16 @@ export default function Contact() {
       <div className="wrap contact-grid">
         <div className="contact-intro">
           <h2 id="contact-title" className="contact-title" data-desqueeze="125">
-            {isBook ? 'Book a project' : 'Say hello'}
+            {isBook ? SECTIONS.contact.bookTitle : SECTIONS.contact.helloTitle}
           </h2>
           <p className="lede">
-            {isBook
-              ? 'Tell us what you are making. You get a copy of your request by email, and the studio replies from it.'
-              : 'Questions, collaborations, press. Write to us and you get a copy by email.'}
+            {isBook ? SECTIONS.contact.bookIntro : SECTIONS.contact.helloIntro}
           </p>
           <div className="contact-direct">
             <p className="meta">Or write directly</p>
             <a href={LINKS.email}>{STUDIO_EMAIL}</a>
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">
-              Instagram @kata.dimension
+              Instagram {LINKS.instagramHandle}
             </a>
           </div>
         </div>

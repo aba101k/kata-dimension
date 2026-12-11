@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import { STATEMENT } from '../data/content';
+import { STATEMENT, STATEMENT_SIGN } from '../data/content';
 import './Statement.css';
 
 /** Scene 03: pinned, revealed one line at a time. */
@@ -41,8 +41,8 @@ export default function Statement() {
           The studio
         </h2>
         <p className="st-text">
-          {STATEMENT.map((line) => (
-            <span className="st-line" key={line}>
+          {STATEMENT.map((line, i) => (
+            <span className="st-line" key={i}>
               <span className="st-ghost" aria-hidden="true">
                 {line}
               </span>
@@ -50,7 +50,7 @@ export default function Statement() {
             </span>
           ))}
         </p>
-        <p className="st-sign meta">Kata Dimension is part of A1A, with Call of Codes and Ambara Art.</p>
+        {STATEMENT_SIGN && <p className="st-sign meta">{STATEMENT_SIGN}</p>}
       </div>
     </section>
   );

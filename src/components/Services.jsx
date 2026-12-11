@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
-import { SERVICES } from '../data/content';
+import { SECTIONS, SERVICES } from '../data/content';
 import ServiceVisual from './ServiceVisual';
 import './Services.css';
 
@@ -35,11 +35,9 @@ export default function Services() {
     <section id="work" className="services" ref={sectionRef} aria-labelledby="work-title">
       <div className="svc-head">
         <h2 id="work-title" className="h2" data-desqueeze="112">
-          What we make
+          {SECTIONS.work.title}
         </h2>
-        <p className="body">
-          Ten crafts under one roof, so one team can carry a project from the mark to the film to the world it lives in.
-        </p>
+        {SECTIONS.work.intro && <p className="body">{SECTIONS.work.intro}</p>}
       </div>
       <ul className="svc-track" ref={trackRef}>
         {SERVICES.map((s) => (

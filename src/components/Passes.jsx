@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, prefersReducedMotion, visibleLoop, scrollToY } from '../lib/motion';
 import { createPasses } from '../gl/passes';
-import { PASSES } from '../data/content';
+import { PASSES, SECTIONS } from '../data/content';
 import './Passes.css';
 
 const FRAME = '/work/char-staff-bearer.webp';
@@ -108,11 +108,9 @@ export default function Passes() {
     <section id="passes" className="passes" ref={sectionRef} aria-labelledby="passes-title">
       <div className="passes-copy">
         <h2 id="passes-title" className="h2" data-desqueeze="112">
-          Eight ways to see a frame
+          {SECTIONS.passes.title}
         </h2>
-        <p className="body">
-          Before we light, track or composite a shot, we take it apart. Here is one of our character frames, pass by pass.
-        </p>
+        {SECTIONS.passes.intro && <p className="body">{SECTIONS.passes.intro}</p>}
         <ol className="passes-list">
           {PASSES.map((p, i) => (
             <li key={p.id} className={i === active ? 'is-active' : ''}>

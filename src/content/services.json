@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "title": "Brand identity",
+      "line": "Logos, identity systems and full brand refreshes.",
+      "tools": [
+        "Illustrator",
+        "Figma",
+        "Affinity"
+      ],
+      "fx": "halftone-logo"
+    },
+    {
+      "title": "Film & cinematography",
+      "line": "Brand films, commercials and documentary shoots for businesses.",
+      "tools": [
+        "Cinema cameras",
+        "DaVinci Resolve"
+      ],
+      "fx": "film"
+    },
+    {
+      "title": "Product visualization",
+      "line": "Photoreal 3D renders and ad spots, ready before the product is.",
+      "tools": [
+        "Blender",
+        "Cinema 4D",
+        "Substance"
+      ],
+      "fx": "extrude",
+      "image": "/work/ink-guitar.webp"
+    },
+    {
+      "title": "Motion graphics",
+      "line": "Title sequences, promos and broadcast graphics.",
+      "tools": [
+        "After Effects",
+        "Cinema 4D",
+        "DaVinci Resolve"
+      ],
+      "fx": "dotmatrix"
+    },
+    {
+      "title": "3D animation",
+      "line": "Rigging, keyframing and motion tracking for cinematic sequences.",
+      "tools": [
+        "Blender",
+        "Maya",
+        "ZBrush"
+      ],
+      "fx": "tracking",
+      "image": "/work/char-drummer-sm.webp"
+    },
+    {
+      "title": "2D illustration",
+      "line": "Hand-drawn ink, digital painting and comics.",
+      "tools": [
+        "Procreate",
+        "Clip Studio"
+      ],
+      "fx": "ink",
+      "image": "/work/ink-portrait.webp"
+    },
+    {
+      "title": "VFX & CGI",
+      "line": "Compositing, simulation and clean-up for film, music videos and ads.",
+      "tools": [
+        "Blender",
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "fx": "xray-video"
+    },
+    {
+      "title": "Characters",
+      "line": "Characters for games and animated film, from first sketch to rig.",
+      "tools": [
+        "Procreate",
+        "ZBrush",
+        "Blender"
+      ],
+      "fx": "cutout",
+      "image": "/work/cut-wolf-warden-sm.webp"
+    },
+    {
+      "title": "Video games",
+      "line": "Game worlds, the characters in them and the code that runs them.",
+      "tools": [
+        "Three.js",
+        "Blender",
+        "Narrative design"
+      ],
+      "fx": "ascii",
+      "image": "/work/cut-court-runner-sm.webp"
+    },
+    {
+      "title": "VR & immersive",
+      "line": "Virtual reality and web experiences you can walk through.",
+      "tools": [
+        "WebVR",
+        "Three.js",
+        "WebGL"
+      ],
+      "fx": "stereo",
+      "image": "/work/char-staff-bearer-sm.webp"
+    }
+  ]
+}

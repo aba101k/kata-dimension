@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "image": "/work/cut-staff-bearer.webp",
+      "caption": "Staff bearer",
+      "alt": "A cloaked figure in a skull collar holds a staff wrapped in violet energy."
+    },
+    {
+      "image": "/work/cut-masked-elder.webp",
+      "caption": "Masked elder",
+      "alt": "A masked elder sits cross-legged holding a glowing heart, red smoke behind him."
+    },
+    {
+      "image": "/work/cut-court-runner.webp",
+      "caption": "Court runner",
+      "alt": "A basketball player in a Rwanda-flag jacket drives with a burning ball."
+    },
+    {
+      "image": "/work/cut-drummer.webp",
+      "caption": "Drummer",
+      "alt": "A masked drummer plays an ingoma drum, violet sound pouring from his hands."
+    },
+    {
+      "image": "/work/cut-wolf-warden.webp",
+      "caption": "Wolf warden",
+      "alt": "A masked warrior with a staff stands beside a black-and-gold wolf."
+    }
+  ]
+}

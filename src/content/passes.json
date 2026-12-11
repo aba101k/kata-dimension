@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "name": "Depth map",
+      "use": "Reads distance from the lens. We use it to place fog, focus and 3D layers."
+    },
+    {
+      "name": "X-ray",
+      "use": "Shows the structure under the paint, for product cutaways and reveals."
+    },
+    {
+      "name": "Threshold",
+      "use": "Cuts the frame to pure black and white to test a silhouette."
+    },
+    {
+      "name": "ASCII",
+      "use": "Rebuilds the frame out of type, for titles and terminal graphics."
+    },
+    {
+      "name": "Tracking",
+      "use": "Locks graphics and effects to things that move."
+    },
+    {
+      "name": "CCTV",
+      "use": "A found-footage look for trailers, ads and music videos."
+    },
+    {
+      "name": "Halftone",
+      "use": "Print dots for posters, packaging and merch."
+    },
+    {
+      "name": "Dot matrix",
+      "use": "Turns any shot into LED-wall and stadium-screen content."
+    }
+  ]
+}

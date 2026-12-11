@@ -1,0 +1,39 @@
+{
+  "reel": {
+    "title": "Showreel"
+  },
+  "work": {
+    "title": "What we make",
+    "intro": "Ten crafts under one roof, so one team can carry a project from the mark to the film to the world it lives in."
+  },
+  "passes": {
+    "title": "Eight ways to see a frame",
+    "intro": "Before we light, track or composite a shot, we take it apart. Here is one of our character frames, pass by pass."
+  },
+  "refresh": {
+    "title": "Brand refresh",
+    "intro": "Some brands need a new name. Some need the same name, drawn better. Two from the studio."
+  },
+  "shot": {
+    "title": "Shot by Kata",
+    "intro": "Brand films, cinematography and 3D product spots, straight from our Instagram."
+  },
+  "characters": {
+    "title": "Characters for games and film",
+    "intro": "Designed and drawn by the Katanites. Move over a character to see it in x-ray."
+  },
+  "team": {
+    "title": "The Katanites",
+    "intro": "Illustrators, designers, filmmakers and engineers. We go by Katanites, and you can follow each of us on Instagram."
+  },
+  "hallOfFame": {
+    "title": "Hall of Fame",
+    "intro": "Artists whose work runs through our reels."
+  },
+  "contact": {
+    "bookTitle": "Book a project",
+    "bookIntro": "Tell us what you are making. You get a copy of your request by email, and the studio replies from it.",
+    "helloTitle": "Say hello",
+    "helloIntro": "Questions, collaborations, press. Write to us and you get a copy by email."
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
+import { SECTIONS } from '../data/content';
 import './Reel.css';
 
 /** Scene 02: the reel opens from a small frame to full bleed as you scroll in. */
@@ -51,7 +52,7 @@ export default function Reel() {
       </div>
       <div className="reel-cap" ref={capRef}>
         <h2 id="reel-title" className="reel-title">
-          Showreel
+          {SECTIONS.reel.title}
         </h2>
         <button className="btn btn--ghost reel-sound" type="button" aria-pressed={!muted} onClick={() => setMuted((m) => !m)}>
           {muted ? 'Turn sound on' : 'Turn sound off'}

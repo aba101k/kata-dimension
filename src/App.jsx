@@ -12,6 +12,7 @@ import Refresh from './components/Refresh';
 import Reels from './components/Reels';
 import Characters from './components/Characters';
 import Katanites from './components/Katanites';
+import HallOfFame from './components/HallOfFame';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -68,6 +69,7 @@ export default function App() {
         <Reels />
         <Characters />
         <Katanites />
+        <HallOfFame />
         <Contact />
       </main>
       <Footer />

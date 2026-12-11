@@ -1,0 +1,89 @@
+.hof {
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.hof-head {
+  text-align: center;
+  margin-bottom: clamp(3rem, 9vh, 6rem);
+}
+.hof-title {
+  --wdth: 125;
+  margin: 0;
+  font-size: clamp(2.6rem, 0.8rem + 6.4vw, 8rem);
+  font-weight: 820;
+  font-variation-settings: 'wdth' var(--wdth);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hof-intro {
+  margin: 1.25rem auto 0;
+  max-width: 40ch;
+  color: #bdbdbb;
+}
+
+/* End-credit layout: the role sits right-aligned, the name left-aligned, on one centre axis */
+.hof-roll {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.75rem, 5vh, 3rem);
+}
+.hof-credit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+}
+.hof-role {
+  justify-self: end;
+  text-align: right;
+  font-size: var(--t-md);
+  font-weight: 560;
+  color: var(--graphite);
+}
+.hof-name {
+  justify-self: start;
+  position: relative;
+  font-size: clamp(1.6rem, 0.9rem + 2.4vw, 3.4rem);
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+/* the blade cut under the name */
+.hof-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 2px;
+  background: var(--chalk);
+  transform: scaleX(0) skewX(-16deg);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.hof-name:hover::after,
+.hof-name:focus-visible::after {
+  transform: scaleX(1) skewX(-16deg);
+}
+
+@media (max-width: 760px) {
+  .hof-credit {
+    grid-template-columns: 1fr;
+    row-gap: 0.4rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .hof-role,
+  .hof-name {
+    justify-self: center;
+    text-align: center;
+  }
+}
