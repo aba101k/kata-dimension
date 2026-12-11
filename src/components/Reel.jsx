@@ -3,7 +3,7 @@ import { gsap, prefersReducedMotion } from '../lib/motion';
 import { SECTIONS } from '../data/content';
 import './Reel.css';
 
-/** Scene 02: the reel opens from a small frame to full bleed as you scroll in. */
+/** Scene 02: the reel opens from a small frame to the full screen as you scroll in. The whole frame always shows. */
 export default function Reel() {
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
@@ -30,7 +30,6 @@ export default function Reel() {
           scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: '+=120%', pin: true, scrub: 0.6 },
         })
         .fromTo(frameRef.current, { clipPath: 'inset(24% 30% 24% 30%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7 })
-        .fromTo(videoRef.current, { scale: 1.35 }, { scale: 1, duration: 0.7 }, 0)
         .fromTo(capRef.current, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.55);
     }, sectionRef);
     return () => ctx.revert();
@@ -48,7 +47,6 @@ export default function Reel() {
           preload="metadata"
           aria-label="Kata Dimension showreel"
         />
-        <div className="reel-letterbox" aria-hidden="true" />
       </div>
       <div className="reel-cap" ref={capRef}>
         <h2 id="reel-title" className="reel-title">

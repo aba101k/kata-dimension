@@ -7,11 +7,7 @@ import './Characters.css';
 const SIZES = '(max-width: 900px) 46vw, 80vw'; // desktop pieces fly past the camera, so they need the full size
 const srcSet = (src) => (src.startsWith('/work/cut-') ? `${src.replace('.webp', '-sm.webp')} 560w, ${src} 1080w` : undefined);
 
-const ITEMS = [
-  ...CHARACTERS.map((c) => ({ ...c, kind: 'char' })),
-  { src: '/work/ink-portrait.webp', alt: 'Ink drawing of a man in profile with coiled hair, a beaded necklace and imigongo triangles.', caption: 'Ink on paper', kind: 'ink' },
-  { src: '/work/ink-guitar.webp', alt: 'Pencil drawing of an electric guitar whose headstock is the map of Africa.', caption: 'Pencil on paper', kind: 'ink' },
-];
+const ITEMS = CHARACTERS; // cutouts first, line drawings last; `kind` is 'char' or 'ink'
 const GAP = 1100; // px of depth between pieces
 
 /** X-ray lens: follows the pointer over a piece. */

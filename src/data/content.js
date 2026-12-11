@@ -7,7 +7,6 @@ import sections from '../content/sections.json';
 import services from '../content/services.json';
 import passes from '../content/passes.json';
 import refreshes from '../content/refreshes.json';
-import reels from '../content/reels.json';
 import characters from '../content/characters.json';
 import people from '../content/people.json';
 
@@ -36,7 +35,6 @@ export const SECTIONS = {
   work: section('work', 'What we make'),
   passes: section('passes', 'Eight ways to see a frame'),
   refresh: section('refresh', 'Brand refresh'),
-  shot: section('shot', 'Shot by Kata'),
   characters: section('characters', 'Characters for games and film'),
   team: section('team', 'The Katanites'),
   hallOfFame: section('hallOfFame', 'Hall of Fame'),
@@ -63,7 +61,6 @@ export const SCENES = [
   { id: 'work', title: SECTIONS.work.title },
   { id: 'passes', title: 'Eight passes' },
   { id: 'refresh', title: SECTIONS.refresh.title },
-  { id: 'shot', title: SECTIONS.shot.title },
   { id: 'characters', title: 'Characters' },
   { id: 'katanites', title: SECTIONS.team.title },
   { id: 'hall-of-fame', title: SECTIONS.hallOfFame.title },
@@ -101,29 +98,45 @@ export const PASSES = PASS_IDS.map((id, i) => ({
   use: text(passes.items?.[i]?.use),
 }));
 
+/** Brand refreshes (old name out, new logo in) and the products that followed them, in page order. */
 export const REFRESHES = list(refreshes.items)
-  .filter((r) => text(r.to))
-  .map((r, i) => ({
-    id: slug(r.to, i),
-    from: text(r.from, text(r.to)),
-    to: text(r.to),
-    line: text(r.line),
-    reel: text(r.reel) || undefined,
-  }));
+  .map((r, i) => {
+    if (r.type === 'product') {
+      if (!text(r.name) || !text(r.image)) return null;
+      return {
+        type: 'product',
+        id: slug(r.name, i),
+        name: text(r.name),
+        brand: text(r.brand),
+        image: text(r.image),
+        alt: text(r.alt, `${text(r.name)} artwork`),
+        line: text(r.line),
+        link: text(r.link) || undefined,
+      };
+    }
+    if (!text(r.to)) return null;
+    return {
+      type: 'refresh',
+      id: slug(r.to, i),
+      from: text(r.from, text(r.to)),
+      to: text(r.to),
+      mark: text(r.mark) || undefined,
+      wordmark: text(r.wordmark) || undefined,
+      line: text(r.line),
+      reel: text(r.reel) || undefined,
+    };
+  })
+  .filter(Boolean);
 
-const CAMS = ['Cam A', 'Cam B', 'Cam C', 'Cam D', 'Cam E', 'Cam F'];
-export const REELS = list(reels.items)
-  .filter((r) => text(r.url))
-  .map((r, i) => ({
-    id: slug(r.cam || r.title, i),
-    cam: text(r.cam, CAMS[i] || `Cam ${i + 1}`),
-    title: text(r.title),
-    url: text(r.url),
-  }));
-
+/** Character cutouts, then line drawings. `kind` picks the treatment. */
 export const CHARACTERS = list(characters.items)
   .filter((c) => text(c.image))
-  .map((c) => ({ src: text(c.image), alt: text(c.alt, text(c.caption)), caption: text(c.caption) }));
+  .map((c) => ({
+    src: text(c.image),
+    alt: text(c.alt, text(c.caption)),
+    caption: text(c.caption),
+    kind: c.kind === 'drawing' ? 'ink' : 'char',
+  }));
 
 export const TEAM = list(people.team)
   .filter((t) => text(t.handle))

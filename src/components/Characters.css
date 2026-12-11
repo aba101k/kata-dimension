@@ -6,6 +6,16 @@
   background: radial-gradient(ellipse at 50% 60%, #101010 0%, var(--slate) 70%);
 }
 
+/* a soft shade behind the heading, for the moment a piece flies past close to the lens */
+.chars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(48% 62% at 0% 26%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.62) 45%, rgba(0, 0, 0, 0) 100%);
+}
+
 .chars-head {
   position: absolute;
   z-index: 2;
@@ -21,6 +31,7 @@
 }
 .chars-head .body {
   margin-top: 1rem;
+  max-width: 34ch;
 }
 
 .chars-stage {
@@ -41,7 +52,8 @@
   top: 50%;
   margin: 0;
   width: min(38vh, 30vw);
-  transform: translate(-50%, -46%) translate3d(calc(var(--side) * 17vw), 0, var(--z));
+  /* the cast stands right of centre so the heading column stays clear */
+  transform: translate(-50%, -46%) translate3d(calc(var(--side) * 14vw + 14vw), 0, var(--z));
 }
 .ch-piece--ink {
   width: min(46vh, 34vw);
@@ -71,9 +83,12 @@
   clip-path: circle(var(--r) at var(--mx) var(--my));
   transition: clip-path 0.25s var(--ease-out);
 }
+/* White line drawings: the lens turns the lines to a cyan radiograph glow */
+.ch-piece--ink .ch-img img:first-child {
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.9));
+}
 .ch-piece--ink .ch-xray {
-  filter: invert(1) brightness(0.3) sepia(1) hue-rotate(160deg) saturate(4);
-  background: #9fdcff;
+  filter: brightness(0.9) sepia(1) hue-rotate(155deg) saturate(6) drop-shadow(0 0 6px rgba(111, 211, 255, 0.8));
 }
 
 .ch-cap {
@@ -85,6 +100,9 @@
 
 /* Mobile and reduced motion: a plain stack */
 @media (max-width: 900px) {
+  .chars::before {
+    content: none;
+  }
   .chars {
     height: auto;
     padding: clamp(5rem, 11vh, 7rem) var(--gutter) 3rem;
@@ -111,6 +129,9 @@
   }
 }
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .chars::before {
+    content: none;
+  }
   .chars {
     height: auto;
     padding: clamp(5rem, 11vh, 7rem) var(--gutter) 4rem;

@@ -103,7 +103,6 @@
                 section('work', 'What we make', true),
                 section('passes', 'Eight passes', true),
                 section('refresh', 'Brand refresh', true),
-                section('shot', 'Instagram reels', true),
                 section('characters', 'Characters', true),
                 section('team', 'Team', true),
                 section('hallOfFame', 'Hall of Fame', true),
@@ -174,13 +173,23 @@
                   label: 'Characters',
                   label_singular: 'character',
                   widget: 'list',
-                  summary: '{{fields.caption}}',
+                  summary: '{{fields.caption}} ({{fields.kind}})',
                   fields: [
                     {
+                      name: 'kind',
+                      label: 'Kind',
+                      widget: 'select',
+                      default: 'character',
+                      options: [
+                        { label: 'Character cutout', value: 'character' },
+                        { label: 'Line drawing', value: 'drawing' },
+                      ],
+                    },
+                    {
                       name: 'image',
-                      label: 'Character image',
+                      label: 'Image',
                       widget: 'image',
-                      hint: 'Use a cut-out PNG or WebP with a transparent background, about 1080 px tall.',
+                      hint: 'A PNG or WebP with a transparent background, about 1080 px tall. Line drawings work best as white lines.',
                     },
                     str('caption', 'Name under the image'),
                     txt('alt', 'Description for screen readers', {
@@ -189,7 +198,7 @@
                   ],
                 },
               ],
-              'The characters that fly past in 3D. Ink drawings stay at the end.'
+              'The pieces that fly past in 3D, in this order. Put line drawings at the end.'
             ),
             json(
               'refreshes',
@@ -198,39 +207,54 @@
               [
                 {
                   name: 'items',
-                  label: 'Refreshes',
-                  label_singular: 'refresh',
+                  label: 'Refreshes and products',
+                  label_singular: 'item',
                   widget: 'list',
-                  summary: '{{fields.from}} → {{fields.to}}',
-                  fields: [
-                    str('from', 'Old name'),
-                    str('to', 'New name', { hint: 'Same as the old name if only the look changed.' }),
-                    txt('line', 'What changed'),
-                    str('reel', 'Instagram link to the refresh', Object.assign({}, optional, instagramUrl)),
+                  types: [
+                    {
+                      name: 'refresh',
+                      label: 'Brand refresh',
+                      widget: 'object',
+                      summary: '{{fields.from}} → {{fields.to}}',
+                      fields: [
+                        str('from', 'Old name', { hint: 'Shown crossed out.' }),
+                        str('to', 'New name', { hint: 'Same as the old name if only the look changed.' }),
+                        {
+                          name: 'mark',
+                          label: 'New logo mark',
+                          widget: 'image',
+                          required: false,
+                          hint: 'The symbol, on a transparent background. Shown at the height of the old name.',
+                        },
+                        {
+                          name: 'wordmark',
+                          label: 'New wordmark',
+                          widget: 'image',
+                          required: false,
+                          hint: 'The name drawn as a logo, on a transparent background. Without a mark or wordmark, the new name is written out.',
+                        },
+                        txt('line', 'What changed'),
+                        str('reel', 'Instagram link to the refresh', Object.assign({}, optional, instagramUrl)),
+                      ],
+                    },
+                    {
+                      name: 'product',
+                      label: 'Product',
+                      widget: 'object',
+                      summary: '{{fields.name}} for {{fields.brand}}',
+                      fields: [
+                        str('name', 'Product name'),
+                        str('brand', 'Made for', { required: false, hint: 'The brand, like Letz\'od.' }),
+                        { name: 'image', label: 'Artwork', widget: 'image', hint: 'A PNG or WebP, ideally on a transparent or dark background.' },
+                        txt('alt', 'Description for screen readers', { hint: 'One sentence describing the artwork.' }),
+                        txt('line', 'One line about it'),
+                        str('link', 'Link', { required: false, hint: 'Optional: where to see or buy it.' }),
+                      ],
+                    },
                   ],
                 },
               ],
-              'Before and after names that slide past each other.'
-            ),
-            json(
-              'reels',
-              'Instagram reels',
-              'src/content/reels.json',
-              [
-                {
-                  name: 'items',
-                  label: 'Reels',
-                  label_singular: 'reel',
-                  widget: 'list',
-                  summary: '{{fields.cam}}: {{fields.title}}',
-                  fields: [
-                    str('cam', 'Monitor label', { hint: 'Like Cam A' }),
-                    str('title', 'Caption'),
-                    str('url', 'Instagram link to the post or reel', instagramUrl),
-                  ],
-                },
-              ],
-              'Instagram posts shown on the set monitors. Three fit side by side on a laptop.'
+              'Old name out, new logo in, then the products that followed. Shown in this order; drag to reorder.'
             ),
             json(
               'passes',

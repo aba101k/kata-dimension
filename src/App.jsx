@@ -9,7 +9,6 @@ import Statement from './components/Statement';
 import Services from './components/Services';
 import Passes from './components/Passes';
 import Refresh from './components/Refresh';
-import Reels from './components/Reels';
 import Characters from './components/Characters';
 import Katanites from './components/Katanites';
 import HallOfFame from './components/HallOfFame';
@@ -66,7 +65,6 @@ export default function App() {
         <Services />
         <Passes />
         <Refresh />
-        <Reels />
         <Characters />
         <Katanites />
         <HallOfFame />

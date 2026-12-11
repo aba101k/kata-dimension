@@ -7,6 +7,43 @@ import './Hero.css';
 const TAN = Math.tan((16 * Math.PI) / 180);
 const DIR = { x: Math.cos((16 * Math.PI) / 180), y: -Math.sin((16 * Math.PI) / 180) }; // along the blade, rising right
 const UP = { x: DIR.y, y: -DIR.x }; // normal, pointing up-left
+const LOGO_ASPECT = 1400 / 1039; // kata-logo.png, width over height
+const finalWdth = () => (window.innerWidth < 900 ? 100 : 125); // the title's width axis once the intro lands
+
+/**
+ * Where the mark can sit without touching the title: beside the first line ("Kata", above "Dimension")
+ * or above the whole title, whichever fits the larger mark. Returns { cx, cy, w } in stage pixels.
+ * Measures the title's final shape, so it holds while the intro is still de-squeezing the type.
+ */
+function logoBox(stage, title) {
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  const copy = title.offsetParent;
+  const left = copy.offsetLeft + title.offsetLeft;
+  const top = copy.offsetTop + title.offsetTop;
+  const lineH = title.offsetHeight / 2;
+
+  const probe = document.createElement('span');
+  probe.textContent = 'Kata';
+  probe.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;letter-spacing:-0.02em;font-variation-settings:'wdth' ${finalWdth()}`;
+  title.appendChild(probe);
+  const kataW = probe.getBoundingClientRect().width;
+  probe.remove();
+
+  const nav = document.querySelector('.nav')?.offsetHeight || 72;
+  const gap = Math.max(16, H * 0.03);
+  const ceiling = nav + gap;
+  const right = W - left;
+  const fit = (x0, x1, y0, y1) => ({ x0, x1, y0, y1, w: Math.max(0, Math.min(x1 - x0, (y1 - y0) * LOGO_ASPECT)) });
+  const beside = fit(left + kataW + gap * 1.5, right, ceiling, top + lineH - gap * 0.5);
+  const above = fit(left, right, ceiling, top - gap);
+  const r = beside.w >= above.w ? beside : above;
+  const w = Math.min(r.w * 0.94, W < 900 ? W * 0.9 : W * 0.5); // 6% slack for the tilt toward the pointer
+  const cy = (r.y0 + r.y1) / 2;
+  let cx = (r.x0 + r.x1) / 2;
+  if (r === above && W >= 900) cx = Math.min(r.x1 - w / 2, Math.max(r.x0 + w / 2, W * 0.62));
+  return { cx, cy, w };
+}
 
 /** Scene 01: the mark as a particle sculpture, cut along its own katana as you scroll. */
 export default function Hero({ ready }) {
@@ -21,6 +58,7 @@ export default function Hero({ ready }) {
   const footRef = useRef(null);
   const hintRef = useRef(null);
   const glRef = useRef(null);
+  const boxRef = useRef(null);
   const [glFailed, setGlFailed] = useState(false);
 
   // WebGL scene
@@ -33,6 +71,7 @@ export default function Hero({ ready }) {
       .then((gl) => {
         if (disposed) return gl.destroy();
         glRef.current = gl;
+        if (boxRef.current) gl.setLayout(boxRef.current);
         if (prefersReducedMotion()) gl.set({ assemble: 1 });
         stopLoop = visibleLoop(stageRef.current, gl.render);
       })
@@ -59,6 +98,30 @@ export default function Hero({ ready }) {
     return () => {
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerleave', leave);
+    };
+  }, []);
+
+  // Keep the mark clear of the title: measure on load, once fonts are in, and on every resize
+  useEffect(() => {
+    let alive = true;
+    const place = () => {
+      const stage = stageRef.current;
+      const title = titleRef.current;
+      if (!alive || !stage || !title) return;
+      const box = logoBox(stage, title);
+      boxRef.current = box;
+      glRef.current?.setLayout(box);
+      stage.style.setProperty('--logo-cx', `${box.cx}px`);
+      stage.style.setProperty('--logo-cy', `${box.cy}px`);
+      stage.style.setProperty('--logo-w', `${box.w}px`);
+    };
+    place();
+    document.fonts?.ready.then(place);
+    const ro = new ResizeObserver(place);
+    ro.observe(stageRef.current);
+    return () => {
+      alive = false;
+      ro.disconnect();
     };
   }, []);
 

@@ -1,16 +1,31 @@
 {
   "items": [
     {
+      "type": "refresh",
+      "from": "Call of Codes",
+      "to": "Call of Codes",
+      "mark": "/brand/refresh/coc-mark.webp",
+      "wordmark": "/brand/refresh/coc-wordmark.webp",
+      "line": "The school for creators who code. Same name, a redrawn mark and an identity built for screens.",
+      "reel": "https://www.instagram.com/reel/DbJTraBM3nK/"
+    },
+    {
+      "type": "refresh",
       "from": "Stride to Conquer",
       "to": "Letz'od",
+      "mark": "/brand/refresh/letzod-mark.webp",
+      "wordmark": "/brand/refresh/letzod-wordmark.webp",
       "line": "Stride, the street apparel line, became Letz'od: a new name, a new mark and a new set of type.",
       "reel": "https://www.instagram.com/reel/Dfo9XFBMLes/"
     },
     {
-      "from": "Call of Codes",
-      "to": "Call of Codes",
-      "line": "The school for creators who code. Same name, a redrawn mark and an identity built for screens.",
-      "reel": "https://www.instagram.com/reel/DbJTraBM3nK/"
+      "type": "product",
+      "name": "Uncommon",
+      "brand": "Letz'od",
+      "image": "/work/uncommon.webp",
+      "alt": "Hoodie artwork: a fighter in glowing blue and violet lines on a starfield, under brushed letters reading Average was never the assignment.",
+      "line": "Hoodie artwork we made for Letz'od's Uncommon line.",
+      "link": ""
     }
   ]
 }

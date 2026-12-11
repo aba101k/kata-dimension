@@ -224,6 +224,7 @@ export async function createLogoParticles(canvas, { src, mobile }) {
 
   // ---- layout ----
   const view = { w: 1, h: 1, visW: 1, visH: 1 };
+  let box = null; // where the page wants the mark: { cx, cy, w } in canvas pixels (see setLayout)
   function resize() {
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(1, rect.width);
@@ -238,13 +239,20 @@ export async function createLogoParticles(canvas, { src, mobile }) {
     view.visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     view.visW = view.visH * camera.aspect;
 
-    const narrow = w < 900;
-    const targetW = narrow ? view.visW * 0.9 : Math.min(view.visW * 0.47, view.visH * 0.92 * (worldW / worldH));
+    const pxPerWorld = w / view.visW;
+    let targetW;
+    if (box) {
+      // the page measured the free space around the title; fit the mark inside it
+      targetW = box.w / pxPerWorld;
+      group.position.set((box.cx - w / 2) / pxPerWorld, (h / 2 - box.cy) / pxPerWorld, 0);
+    } else {
+      const narrow = w < 900;
+      targetW = narrow ? view.visW * 0.9 : Math.min(view.visW * 0.47, view.visH * 0.92 * (worldW / worldH));
+      group.position.set(narrow ? 0 : view.visW * 0.17, narrow ? view.visH * 0.17 : view.visH * 0.13, 0);
+    }
     const scale = targetW / worldW;
     group.scale.setScalar(scale);
-    group.position.set(narrow ? 0 : view.visW * 0.17, narrow ? view.visH * 0.17 : view.visH * 0.13, 0);
 
-    const pxPerWorld = w / view.visW;
     const spacingPx = (worldW / S) * scale * pxPerWorld;
     uniforms.uSize.value = spacingPx * 2.1 * camera.position.z;
     uniforms.uPixelRatio.value = pr;
@@ -280,6 +288,11 @@ export async function createLogoParticles(canvas, { src, mobile }) {
   return {
     render,
     resize,
+    /** Place the mark: centre (cx, cy) and width w, in canvas pixels. */
+    setLayout(next) {
+      box = next;
+      resize();
+    },
     setPointer,
     leavePointer: () => {
       pointer.active = false;

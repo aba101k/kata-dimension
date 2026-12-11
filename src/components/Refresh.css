@@ -31,11 +31,37 @@
   text-transform: uppercase;
   will-change: transform;
 }
-.rf-row span::after {
+.rf-item {
+  flex: none; /* a row is wider than the screen on purpose; never squeeze its items */
+  display: inline-flex;
+  align-items: center;
+}
+.rf-item::after {
   content: '/';
   margin-left: 0.5em;
   font-weight: 300;
   color: var(--smoke);
+}
+
+/* The new look, drawn with the brand's own mark and wordmark */
+.rf-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 0.95em;
+}
+.rf-lockup > img {
+  flex: none;
+}
+.rf-mark {
+  height: 0.9em;
+  width: auto;
+}
+.rf-wordmark {
+  width: 4.2em;
+  height: auto;
+  max-height: 0.5em;
+  object-fit: contain;
 }
 
 .rf-from-wrap {
@@ -85,8 +111,73 @@
   text-decoration-thickness: 2px;
 }
 
+/* A product that followed a refresh: the artwork, framed by tracking corners */
+.rfp {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.rfp-art {
+  --c: var(--chalk);
+  --l: 26px;
+  position: relative;
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  will-change: transform;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l) no-repeat;
+}
+.rfp-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(78vh, 820px);
+}
+.rfp-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 0.6rem + 3.6vw, 5rem);
+  font-weight: 830;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+.rfp-brand {
+  margin: 0.9rem 0 1.25rem;
+  font-size: var(--t-lg);
+  font-weight: 650;
+  font-stretch: 108%;
+  color: var(--graphite);
+}
+.rfp-copy .body {
+  max-width: 36ch;
+}
+.rfp-copy .rf-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
 @media (max-width: 900px) {
-  .rf-foot {
+  .rf-foot,
+  .rfp {
     grid-template-columns: 1fr;
+  }
+  .rfp-art img {
+    max-height: 70vh;
   }
 }

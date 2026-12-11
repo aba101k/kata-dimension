@@ -18,11 +18,12 @@
   height: 100%;
 }
 
+/* No WebGL: the flat mark sits in the same measured box as the particle mark */
 .hero-fallback {
   position: absolute;
-  right: 6vw;
-  top: 14vh;
-  width: min(52vw, 760px);
+  left: calc(var(--logo-cx, 70vw) - var(--logo-w, 40vw) / 2);
+  top: calc(var(--logo-cy, 35vh) - var(--logo-w, 40vw) * 1039 / 1400 / 2);
+  width: var(--logo-w, 40vw);
 }
 
 .hero-blade {

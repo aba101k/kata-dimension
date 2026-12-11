@@ -3,27 +3,44 @@
     {
       "image": "/work/cut-staff-bearer.webp",
       "caption": "Staff bearer",
-      "alt": "A cloaked figure in a skull collar holds a staff wrapped in violet energy."
+      "alt": "A cloaked figure in a skull collar holds a staff wrapped in violet energy.",
+      "kind": "character"
     },
     {
       "image": "/work/cut-masked-elder.webp",
       "caption": "Masked elder",
-      "alt": "A masked elder sits cross-legged holding a glowing heart, red smoke behind him."
+      "alt": "A masked elder sits cross-legged holding a glowing heart, red smoke behind him.",
+      "kind": "character"
     },
     {
       "image": "/work/cut-court-runner.webp",
       "caption": "Court runner",
-      "alt": "A basketball player in a Rwanda-flag jacket drives with a burning ball."
+      "alt": "A basketball player in a Rwanda-flag jacket drives with a burning ball.",
+      "kind": "character"
     },
     {
       "image": "/work/cut-drummer.webp",
       "caption": "Drummer",
-      "alt": "A masked drummer plays an ingoma drum, violet sound pouring from his hands."
+      "alt": "A masked drummer plays an ingoma drum, violet sound pouring from his hands.",
+      "kind": "character"
     },
     {
       "image": "/work/cut-wolf-warden.webp",
       "caption": "Wolf warden",
-      "alt": "A masked warrior with a staff stands beside a black-and-gold wolf."
+      "alt": "A masked warrior with a staff stands beside a black-and-gold wolf.",
+      "kind": "character"
+    },
+    {
+      "image": "/work/ink-imvejuru.webp",
+      "caption": "Imvejuru",
+      "kind": "drawing",
+      "alt": "White line drawing of a man in profile with coiled hair, a beaded necklace and imigongo triangles."
+    },
+    {
+      "image": "/work/ink-urusengo.webp",
+      "caption": "Urusengo",
+      "kind": "drawing",
+      "alt": "White line drawing of a guitar whose headstock is the map of Africa, its body patterned with imigongo triangles."
     }
   ]
 }
