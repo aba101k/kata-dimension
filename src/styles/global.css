@@ -257,3 +257,18 @@ textarea {
 [data-desqueeze] {
   font-variation-settings: 'wdth' var(--wdth, 112);
 }
+
+/* A1A® links home to aba1.art (footer and legal pages). No underline (house rule), and no red:
+   red is the tally. Chalk and bold; on hover it inverts like a slate. */
+.footer-a1a {
+  color: var(--chalk);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.footer-a1a:hover,
+.footer-a1a:focus-visible {
+  color: var(--slate);
+  background: var(--chalk);
+  box-shadow: 0 0 0 0.18em var(--chalk);
+}

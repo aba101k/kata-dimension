@@ -52,6 +52,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/admin",

@@ -234,6 +234,16 @@
   font-size: var(--t-sm);
   color: var(--graphite);
 }
+.form-note-link {
+  color: var(--chalk);
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.form-note-link:hover,
+.form-note-link:focus-visible {
+  color: var(--graphite);
+}
 
 /* ---------- sent ---------- */
 .contact-sent {

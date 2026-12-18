@@ -65,6 +65,11 @@ export default function Footer() {
         <a className="footer-a1a" href={LINKS.a1a} target="_blank" rel="noreferrer noopener">
           A1A®
         </a>
+        <span className="footer-legal-links">
+          <a href="/terms">Terms</a>
+          <a href="/terms#privacy">Privacy</a>
+          <a href="/terms#cookies">Cookies</a>
+        </span>
       </p>
     </footer>
   );

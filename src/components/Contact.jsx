@@ -263,7 +263,11 @@ export default function Contact() {
                 <button className="btn" type="submit" disabled={status.state === 'sending'}>
                   {status.state === 'sending' ? 'Sending…' : isBook ? 'Send booking request' : 'Send message'}
                 </button>
-                <p className="form-note">We email you a copy, with {STUDIO_EMAIL} copied in.</p>
+                <p className="form-note">
+                  We email you a copy, with {STUDIO_EMAIL} copied in. Sending accepts our{' '}
+                  <a className="form-note-link" href="/terms" target="_blank" rel="noreferrer">terms</a> and{' '}
+                  <a className="form-note-link" href="/terms#privacy" target="_blank" rel="noreferrer">privacy notice</a>.
+                </p>
               </div>
               {status.state === 'error' && (
                 <p className="form-error" role="alert">

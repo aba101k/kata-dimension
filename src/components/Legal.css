@@ -1,0 +1,128 @@
+/* /terms — Kata's terms, privacy and cookies. The slate: black, chalk, graphite. No red here. */
+.legal-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.legal-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+  background: color-mix(in srgb, var(--slate) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.legal-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--chalk);
+  font-weight: 650;
+  text-decoration: none;
+}
+.legal-home img {
+  width: 36px;
+  height: auto;
+}
+.legal-toc {
+  display: flex;
+  gap: 1.25rem;
+  font-size: var(--t-sm);
+}
+.legal-toc a {
+  color: var(--graphite);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.legal-toc a:hover,
+.legal-toc a:focus-visible {
+  color: var(--chalk);
+}
+
+.legal {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) 4rem;
+  color: #c9c9c6;
+  font-size: var(--t-md);
+  line-height: 1.65;
+}
+.legal-meta {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-xs);
+  color: var(--graphite);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.legal-title {
+  margin: 0 0 1rem;
+  color: var(--chalk);
+  font-size: var(--t-xl);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.05;
+}
+.legal-lede {
+  margin: 0;
+  color: var(--chalk);
+}
+.legal-part {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 5rem;
+}
+.legal-part h2 {
+  margin: 0 0 1rem;
+  color: var(--chalk);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  font-stretch: 110%;
+}
+.legal-part h3 {
+  margin: 1.5rem 0 0.35rem;
+  color: var(--chalk);
+  font-size: var(--t-md);
+  font-weight: 650;
+}
+.legal-part p {
+  margin: 0 0 0.75rem;
+}
+.legal-part ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.legal-stamp {
+  margin: 3rem 0 1.25rem;
+  font-size: var(--t-xs);
+  color: var(--graphite);
+}
+
+/* Legal links: no underline (house rule). Chalk and bold; graphite on hover. */
+.legal-link {
+  color: var(--chalk);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.legal-link:hover,
+.legal-link:focus-visible {
+  color: var(--graphite);
+}
+
+.legal-foot {
+  margin-top: auto;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-xs);
+  color: var(--graphite);
+}

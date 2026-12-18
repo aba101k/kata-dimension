@@ -100,6 +100,8 @@ export default defineConfig(({ mode }) => {
       target: 'es2020',
       chunkSizeWarningLimit: 900,
       rollupOptions: {
+        // Two pages: the studio, and /terms (terms, privacy and cookies).
+        input: { main: resolve('index.html'), terms: resolve('terms/index.html') },
         output: { manualChunks: { three: ['three'], gsap: ['gsap', 'lenis'] } },
       },
     },
