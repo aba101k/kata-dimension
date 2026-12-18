@@ -48,6 +48,18 @@
   color: var(--graphite);
 }
 
+/* A1A® links home to aba1.art. No underline (house rule): chalk, bold, tally red on hover. */
+.footer-a1a {
+  color: var(--chalk);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-a1a:hover,
+.footer-a1a:focus-visible {
+  color: var(--tally);
+}
+
 @media (max-width: 760px) {
   .footer-inner {
     grid-template-columns: 1fr;

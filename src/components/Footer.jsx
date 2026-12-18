@@ -60,7 +60,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <p className="footer-legal">© {new Date().getFullYear()} Kata Dimension. House of Katanites.</p>
+      <p className="footer-legal">
+        © {new Date().getFullYear()} Kata Dimension. House of Katanites. · Powered by{' '}
+        <a className="footer-a1a" href={LINKS.a1a} target="_blank" rel="noreferrer noopener">
+          A1A®
+        </a>
+      </p>
     </footer>
   );
 }
