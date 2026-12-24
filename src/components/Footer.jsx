@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { drawAscii } from '../lib/raster';
 import { LINKS, STUDIO_EMAIL } from '../data/content';
 import { scrollToTarget } from '../lib/motion';
+import { A1A_LINKS, brandLine, copyrightYears } from '../legal/a1a-legal.js';
 import './Footer.css';
 
 export default function Footer() {
@@ -60,15 +61,19 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      {/* The A1A footer lines (src/legal/a1a-legal.js), the same on every A1A site. */}
       <p className="footer-legal">
-        © {new Date().getFullYear()} Kata Dimension. House of Katanites. · Powered by{' '}
+        Copyright © {copyrightYears()}{' '}
         <a className="footer-a1a" href={LINKS.a1a} target="_blank" rel="noreferrer noopener">
           A1A®
         </a>
+        . All rights reserved. {brandLine('kata')}
         <span className="footer-legal-links">
           <a href="/terms">Terms</a>
           <a href="/terms#privacy">Privacy</a>
           <a href="/terms#cookies">Cookies</a>
+          <a href="/#contact">Help</a>
+          <a href={A1A_LINKS.company} target="_blank" rel="noreferrer noopener">Company</a>
         </span>
       </p>
     </footer>

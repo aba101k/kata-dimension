@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { LINKS, STUDIO_EMAIL } from '../data/content';
+import { brandLine, copyrightYears } from '../legal/a1a-legal.js';
 import './Legal.css';
 
 /**
@@ -49,8 +50,8 @@ export default function Legal() {
           The Kata Dimension™ terms
         </h1>
         <p className="legal-lede">
-          Kata Dimension™ is a studio of A1A®. These terms add what is particular to the studio to the{' '}
-          <A href={MASTER}>A1A® Master Agreement</A> (annexes F.2 and F.7), which covers every A1A service.
+          Kata Dimension™ is A1A®, trading as Kata Dimension. These terms add what is particular to the studio to
+          the <A href={MASTER}>A1A Master Agreement</A> (annexes F.2 and F.7), which covers every A1A service.
         </p>
 
         <section id="terms" className="legal-part" aria-labelledby="terms-title">
@@ -59,7 +60,7 @@ export default function Legal() {
           <h3>Who we are</h3>
           <p>
             Kata Dimension™ (kata.aba1.art) makes brand identity, film, product visuals, motion graphics, 3D animation,
-            VFX, characters, games, VR and wordsmithing. It is run by A1A® (TIN 156006528), Kigali, Rwanda. Where this
+            VFX, characters, games, VR and wordsmithing. It is run by A1A (TIN 156006528), Kigali, Rwanda. Where this
             page and the Master Agreement differ, this page applies to the studio.
           </p>
 
@@ -128,8 +129,8 @@ export default function Legal() {
 
           <h3>Who else sees it</h3>
           <p>
-            Resend and Google&apos;s Gmail (sending and receiving the form&apos;s email), Vercel (hosting and the form),
-            GitHub (the site&apos;s content), and EywanPay with its providers when you pay. We don&apos;t sell your data
+            Our email providers (sending and receiving the form&apos;s email), our hosting provider (the site and the
+            form), and EywanPay with its payment providers when you pay. We don&apos;t sell your data
             or use it for advertising.
           </p>
 
@@ -152,13 +153,12 @@ export default function Legal() {
           <p>
             This site sets no cookies, keeps nothing in your browser, runs no analytics or advertising, and loads its
             fonts from its own server. Links to Instagram and aba1.art take you to sites with their own policies. The
-            studio&apos;s content editor at /admin is for the team only; signing in there with GitHub keeps that sign-in
-            in the browser.
+            studio team&apos;s own sign-in, used only by the team to edit the site, is kept in their browser.
           </p>
         </section>
 
         <p className="legal-stamp">
-          A1A® · Kigali, Rwanda · <A href={`mailto:${PRIVACY}`}>{PRIVACY}</A>
+          A1A · Kigali, Rwanda · <A href={`mailto:${PRIVACY}`}>{PRIVACY}</A>
         </p>
         <a className="btn" href="/">
           Back to the studio
@@ -166,10 +166,11 @@ export default function Legal() {
       </main>
 
       <footer className="legal-foot">
-        © {new Date().getFullYear()} Kata Dimension. House of Katanites. · Powered by{' '}
+        Copyright © {copyrightYears()}{' '}
         <a className="footer-a1a" href={LINKS.a1a} target="_blank" rel="noreferrer noopener">
           A1A®
         </a>
+        . All rights reserved. {brandLine('kata')}
       </footer>
     </div>
   );
