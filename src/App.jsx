@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ScrollTrigger, startScroll, watchLayout, gsap, prefersReducedMotion } from './lib/motion';
+import { ScrollTrigger, startScroll, scrollToTarget, watchLayout, gsap, prefersReducedMotion } from './lib/motion';
 import Slate from './components/Slate';
 import Hud from './components/Hud';
 import Nav from './components/Nav';
@@ -26,6 +26,15 @@ export default function App() {
     const stop = watchLayout();
     return stop;
   }, []);
+
+  // /#contact from another page or site: go there once the slate is done and the
+  // pinned sections have been measured. The start-up above begins at the top.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!ready || !id) return;
+    const t = setTimeout(() => scrollToTarget(document.getElementById(id)), 600);
+    return () => clearTimeout(t);
+  }, [ready]);
 
   // Headings de-squeeze like an anamorphic lens as they come into frame.
   useEffect(() => {
